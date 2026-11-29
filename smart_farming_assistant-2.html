@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Farming Assistant</title>
+<meta name="theme-color" content="#0e3326">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAA/1BMVEUrokvV5OlUyFxKsVj4+vqX1ab1zBEyZl/qrGy20sxNcGRrpZOWp83r8/kWnDqYr67u9/x5j8x3yoqfoi2ik2ALJTVktIbatRUbWjs9wkN/f3+j2arszFljqzeM1JcPdHStwyUA/wBvynh7yYqcsq/OrJbl254AfwBSsXZ1qpO0tLS85+K20sf242rr3JEXL0QAqlU7nIA2wzpIVyFVqlVVqqp///+Pfiyv177/AAD/f3///wD/8r/s8/oAAADY5fMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADH4gEhAAAAQHRSTlP++vv+Df79/v7+/vj+Zf7+oP/3//7/nv7//gJg//+bAv8BqJ9c9P8CpmwDDUmLcf8D////AwMC/zMBAgMo/gD+4r/0OAAAA5FJREFUeNqFlol62joQhUeSZSHL2GCHHdKkt0n33n2/WO//VvfMyIBNaDtfMEQ6/2ySLVN3bR+6Lpuq43E2zfDrxTSN/822vZxNCZJ9A+DJszwhH66RIXAtZ3uRGH3V+wXhyewa+HiS30KGpdDJfTadnQSx/wKrYGOE+mzO8qii9RLGVkqF2vo4ikIp+bN35TkCX4/WKFUqNUoMwEjOSlVCJcSNWrKMsmw6GIO+9r4uj0gkwntfw8mmHYDZYCD6oxdjndWDGs4ETUdRFQfwqkbpR2vxXzkMgIgZzUaAFaJWt5YjhbgC0Pso6di0HhF2G2CvqQrooyyEskeuwcabwKWP6tQZBq5qiCoBCoVa78fBZWsMugE5WtEDMQbyKo7mx4ZQ8QJIjJH/sr7qNifhgTDAneC8LylcrS/PB7f4cVEoroGlEo0R2dGRMyxl5Dnf7/fPaBuRWywWNbqE4Xgy0bJ771wR2EEu9qz8z8EUhSsZuOgTUoe6Ds4ZF5pmn4CHxsDIUB1nJOVYWCOjPMGG6+EhP9mBR3jG3FMjiqqq6Gw8AX/tarWaTP5sV4y0RsbMD6TJXIwHtbU6OTSHu8kEf8Wv7cPDQXIiAANLDAMySQQ1rFhwDtbCi34tgNVjS+kBLgRYL5wxlVVwRQnwlgZRdLBaCjPrhYTACnBI9JCqJZQNeqlt9LqyjTChLMs6gFmvXUppvSZstmOo6B01eoObJXJWG0Rt8CPMYWWJ+iWnO8cJWjIBrVzSa64BD61ftCZ9xK+NMVCX87Ix5AAYB6MqWKqMt9KlzabpC8edzwNzPJnmZXBt4e7uHLZEAaIJQVlEuEcRHMR7MFbpDRFy4ghzs4K0KFq+gkBRFe0og9hy6/lbG0IRFErUUM/zA5IpVhyjKKSOJnykbicLUXFHvdVeWWnTvJ48TVpTuDYvHEcwNqC1eJA9drt7Ld7lKqtM3CX0B5u1zVsnERx23Ts8XKl722W7xnoE0GnVecmeQqhB8LaTOgDR8lPWPfL58BsfPv0iWyt716D5JhdiJQm5guXd7/2B8hafXb+N0j7C8ra5EC0vQxHeQLfNLmdclhBzuiUSkMs6sxzz2/GhmP2Ezz025QjIGRD5q+zFOb19ZAQFyI3A/WTbP70fyq8O9lf4LLloQt5yZ+ZfIP3j6+8a7IiRCtuNgc/sffu9l5MUhZL873++/TbTR/nr/XL55b+u+/fl68///DYXBZoqLFYAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --ink:#0e3326;--ink2:#174b34;--leaf:#2f8f55;--leaf2:#247348;--sprout:#9bdc6a;
+  --gold:#f4a62a;--mist:#f2f6ec;--mint:#e6f3dc;--line:#dce8d4;--muted:#5b7063;
+  --green:#174b34;--green2:#247348;--pale:#e6f3dc;--text:#1c3327;--white:#fff;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23247348' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --arrow-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Madurai","Noto Sans Tamil",system-ui,sans-serif;font-size:16px;color:var(--text);
+  background:radial-gradient(900px 520px at 92% -8%,#e0f0cf 0,transparent 62%),radial-gradient(700px 520px at -8% 38%,#fff0cc 0,transparent 58%),var(--mist);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hind Madurai","Noto Sans Tamil",sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;color:var(--ink2);margin-bottom:14px;font-weight:700}
+h2{margin-bottom:14px}h3{margin:10px 0}
+p{line-height:1.75;margin-bottom:12px}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px;opacity:.85}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 5% 10px;color:#fff;
+  background:linear-gradient(180deg,rgba(14,51,38,.97),rgba(14,51,38,.92));backdrop-filter:blur(14px);box-shadow:0 8px 30px #0e332633}
+header h2{display:flex;align-items:center;gap:11px;margin:0 auto 0 0;font-size:21px;color:#fff}
+header h2 .logo{width:42px;height:42px;flex:none;filter:drop-shadow(0 4px 10px #0006)}
+#language{width:auto;max-width:none;padding:9px 34px 9px 14px;border:1px solid #ffffff2b;border-radius:999px;background:#ffffff14 var(--arrow-w) no-repeat right 12px center;color:#fff;font-size:14px;cursor:pointer}
+#language option{color:#12372a;background:#fff}
+.top-actions{display:flex;align-items:center;gap:8px}
+.profile-chip{display:flex;align-items:center;gap:9px;background:#ffffff14;border:1px solid #ffffff2b;color:#fff;border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;font:inherit;transition:background .2s,transform .2s}
+.profile-chip:hover{background:#ffffff26;transform:translateY(-1px)}
+.profile-chip .small{opacity:1;font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(135deg,#ffd27a,#f4a62a);color:var(--ink);font-weight:700;font-size:13px}
+.logout-btn{position:relative;overflow:hidden;background:#fff;color:var(--ink2);border:1px solid #cdddc9;padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.logout-btn:hover{transform:translateY(-1px)}
+header .logout-btn{background:transparent;color:#fff;border-color:#ffffff40}
+header .logout-btn:hover{background:#fff;color:var(--ink)}
+nav{position:relative;order:5;flex:1 0 100%;display:flex;gap:4px;padding:3px;overflow-x:auto;scrollbar-width:none;background:#ffffff12;border-radius:999px}
+nav::-webkit-scrollbar{display:none}
+nav button{position:relative;z-index:1;flex:none;background:transparent;color:#ffffffcc;border:0;padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:500;white-space:nowrap;transition:color .25s}
+nav button:hover{color:#fff}
+nav button.active{color:var(--ink);font-weight:700}
+.nav-pill{position:absolute;left:0;top:3px;bottom:3px;width:0;z-index:0;border-radius:999px;background:linear-gradient(135deg,#ffc84f,#f4a62a);box-shadow:0 4px 14px #f4a62a66;
+  transition:transform .5s cubic-bezier(.3,1.35,.5,1),width .5s var(--ease)}
+
+/* ---------- Pages ---------- */
+.page{display:none;padding:40px max(5%,calc((100vw - 1180px)/2));min-height:72vh}
+.page.active{display:block;animation:pageIn .55s var(--ease)}
+.page>h1{position:relative;padding-bottom:14px}
+.page>h1::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:84px;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--sprout));transform-origin:left;animation:underline .9s .15s var(--ease) backwards}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:58px 7% 104px;border-radius:30px;background:linear-gradient(135deg,#0e3326 0%,#1b6a43 100%);color:#fff;margin-bottom:34px}
+.hero h1{color:#fff;max-width:660px;font-size:clamp(32px,5.4vw,56px);line-height:1.06}
+.hero p{max-width:560px;color:#e3f3d9}
+.hero>p:first-child,.dashboard-welcome>p:first-child{display:inline-block;margin-bottom:16px;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6}
+.hero>p:first-child{background:#ffffff1c;color:#d9f1c4}
+.hero::before{content:"";position:absolute;z-index:-1;right:9%;top:40px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ffe7a8,#f4a62a 62%);box-shadow:0 0 0 22px #f4a62a26,0 0 0 52px #f4a62a14,0 0 0 90px #f4a62a0a;animation:sunPulse 7s ease-in-out infinite}
+.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 Q100 6 200 38 T400 38 V70 H0Z' fill='%239bdc6a' fill-opacity='.24'/%3E%3Cpath d='M0 52 Q100 26 200 52 T400 52 V70 H0Z' fill='%23f2f6ec' fill-opacity='.16'/%3E%3C/svg%3E") repeat-x;background-size:400px 70px;animation:drift 16s linear infinite}
+.hero .action{background:var(--gold);color:var(--ink);font-weight:700;box-shadow:0 8px 22px #f4a62a55}
+.hero .action:hover{background:#ffb94a}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 1px 2px #174b3410,0 10px 30px #174b3410}
+.card{position:relative;overflow:hidden;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--sprout),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 2px 4px #174b3410,0 22px 44px #174b3424;border-color:#c5dcbc}
+.card:hover::before{transform:scaleX(1)}
+.card .ico{display:grid;place-items:center;width:54px;height:54px;margin-bottom:14px;border-radius:16px;background:linear-gradient(135deg,#e9f6dd,#fff1cf);font-size:28px;line-height:1;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .ico{transform:rotate(-8deg) scale(1.12)}
+.card h3{font-size:18px;line-height:1.3;margin:0 0 6px;color:var(--ink)}
+.card p{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0}
+.cards>*{animation:sprout .75s cubic-bezier(.2,1.3,.4,1) backwards}
+.cards>*:nth-child(1){animation-delay:.05s}.cards>*:nth-child(2){animation-delay:.12s}.cards>*:nth-child(3){animation-delay:.19s}
+.cards>*:nth-child(4){animation-delay:.26s}.cards>*:nth-child(5){animation-delay:.33s}.cards>*:nth-child(6){animation-delay:.4s}
+.panel{border-radius:24px;padding:28px}
+
+button.action{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:#fff;border:0;padding:13px 22px;border-radius:14px;cursor:pointer;margin:8px 8px 8px 0;font:inherit;font-weight:600;box-shadow:0 8px 20px #247348440;transition:transform .2s var(--ease),box-shadow .2s,filter .2s}
+button.action::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+button.action:hover{transform:translateY(-2px);box-shadow:0 12px 26px #24734855;filter:saturate(1.1)}
+button.action:hover::after{left:130%}
+button.action:active{transform:translateY(0) scale(.97)}
+.ripple{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+.card .ripple{background:#2f8f5530}
+.logout-btn .ripple{background:#2f8f5540}
+
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 7px;color:var(--ink2)}
+input,select{width:100%;max-width:440px;padding:12px 14px;border:1.5px solid #d3e0cf;border-radius:12px;background:#fff;font:inherit;color:var(--text);transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder{color:#94a79a}
+input:focus,select:focus{outline:0;border-color:var(--leaf);box-shadow:0 0 0 4px #2f8f5524}
+select{appearance:none;-webkit-appearance:none;background:#fff var(--arrow) no-repeat right 14px center;padding-right:40px;cursor:pointer}
+input[type=file]{padding:10px;background:#f7faf3;border-style:dashed}
+input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:10px;padding:8px 14px;background:var(--mint);color:var(--ink2);font:inherit;font-weight:600;cursor:pointer}
+
+.result{position:relative;background:var(--mint);padding:16px 18px 16px 22px;border-radius:14px;margin-top:16px;max-width:760px;line-height:1.8;border-left:5px solid var(--leaf)}
+.result.pop{animation:popIn .5s cubic-bezier(.3,1.5,.5,1)}
+.note{position:relative;background:#fff6dd;padding:16px 18px 16px 58px;border-radius:16px;margin-top:20px;line-height:1.8;border:1px solid #f4e3b0}
+.note::before{content:"!";position:absolute;left:18px;top:17px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:14px}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.crop-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.crop-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 12px;line-height:1.7;box-shadow:0 10px 26px #174b3410;animation:sprout .7s cubic-bezier(.2,1.3,.4,1) backwards;transition:transform .3s var(--ease)}
+.crop-card:hover{transform:translateY(-4px)}
+.crop-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--sprout),var(--leaf))}
+.crop-card:nth-child(2){animation-delay:.12s}.crop-card:nth-child(3){animation-delay:.24s}
+.crop-card h3{color:var(--ink2);margin:6px 0 8px;font-size:20px}
+.crop-card p{font-size:14.5px;margin-bottom:8px}
+.badge{display:inline-block;background:#fff1cf;color:#7a4b00;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin:4px 0}
+img{max-width:100%;max-height:350px;border-radius:16px;margin-top:18px;box-shadow:0 12px 30px #174b3422}
+
+.dashboard-welcome{position:relative;overflow:hidden;background:linear-gradient(120deg,#e1f1d2,#fff0cd);border:1px solid #d8e6c8;border-radius:28px;padding:34px;margin-bottom:26px}
+.dashboard-welcome::after{content:"";position:absolute;right:-50px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#f4a62a66,transparent 66%);animation:sunPulse 7s ease-in-out infinite;pointer-events:none}
+.dashboard-welcome>p:first-child{background:#fff;color:var(--leaf2)}
+.dashboard-welcome h1{margin-bottom:10px}
+.sway{display:inline-block;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+.profile-strip{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.profile-pill{background:#ffffffcc;border:1px solid #d8e6c8;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;backdrop-filter:blur(6px)}
+.dash-card{cursor:pointer}
+
+footer{background:var(--ink);color:#d8ebd0;text-align:center;padding:22px;font-size:14px}
+.grass{display:flex;align-items:flex-end;height:46px;overflow:hidden;margin-top:30px}
+.grass i{flex:1;min-width:4px;height:var(--h);background:linear-gradient(to top,#0e3326,var(--c));clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:50% 100%;animation:sway var(--s) var(--d) ease-in-out infinite alternate}
+body:not(.logged-in) .grass{display:none!important}
+
+/* ---------- Logo ---------- */
+.logo{display:block;overflow:visible}
+.logo .l-stem{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .7s .15s var(--ease) forwards}
+.logo .l-leaf{transform-box:fill-box;transform:scale(0);animation:leafIn .7s cubic-bezier(.3,1.5,.5,1) forwards}
+.logo .l1{transform-origin:100% 100%;animation-delay:.6s}
+.logo .l2{transform-origin:0 100%;animation-delay:.8s}
+.logo .l-sun{transform-box:fill-box;transform-origin:center;animation:sunUp .9s var(--ease) both,logoSun 5s 1s ease-in-out infinite}
+.logo .l-chip{opacity:0;animation:fadeIn .4s 1.3s forwards}
+header h2:hover .logo .l-leaf,.auth-icon:hover .logo .l-leaf{animation:leafWiggle .8s ease-in-out}
+
+/* ---------- Login / registration ---------- */
+.auth-screen{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;display:grid;grid-template-columns:1fr minmax(320px,520px);gap:36px;align-items:center;padding:36px max(5%,calc((100vw - 1180px)/2)) 36px;
+  background:linear-gradient(180deg,#d6eee5 0%,#eef5df 52%,#fbf0d2 100%)}
+body.logged-in #authScreen{display:none}
+body:not(.logged-in) header,body:not(.logged-in) .page,body:not(.logged-in) footer{display:none!important}
+.auth-sun{position:absolute;z-index:-1;left:calc(50% - 40px);top:36px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a8,#f4a62a 62%);
+  box-shadow:0 0 0 20px #f4a62a24,0 0 0 48px #f4a62a14,0 0 0 84px #f4a62a0a;animation:rise 2.8s var(--ease) both,sunPulse 7s 2.8s ease-in-out infinite}
+.cloud{position:absolute;z-index:-1;width:130px;height:36px;border-radius:40px;background:#ffffffd9;animation:cloud 70s linear infinite;left:-200px}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:56px;height:56px;left:22px;top:-26px}.cloud::after{width:42px;height:42px;left:68px;top:-16px}
+.cloud.c1{top:13%;animation-delay:-14s}.cloud.c2{top:27%;transform:scale(.7);animation-duration:95s;animation-delay:-60s}.cloud.c3{top:7%;transform:scale(.55);animation-duration:120s;animation-delay:-90s}
+.scene{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:48vh;min-height:260px;pointer-events:none}
+.scene .sp{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--d)}
+.auth-brand{position:relative;padding:22px;align-self:center}
+.auth-icon{width:92px;height:92px;margin-bottom:18px}
+.auth-icon .logo{width:100%;height:100%;filter:drop-shadow(0 14px 22px #0e33264d)}
+.auth-brand .eyebrow{display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:999px;background:#ffffffcc;color:var(--leaf2);font-weight:700;font-size:12px;line-height:1.6}
+.auth-brand h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04;letter-spacing:-.025em;color:var(--ink);margin-bottom:16px}
+.auth-brand>p{max-width:520px;font-size:17px;color:#34503f}
+.auth-benefits{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.auth-benefits>span{display:inline-flex;align-items:center;gap:8px;background:#ffffffd9;padding:11px 16px;border-radius:999px;border:1px solid #fff;font-weight:600;box-shadow:0 10px 24px #174b3418;backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
+.auth-benefits>span:nth-child(2){animation-delay:-1.6s}.auth-benefits>span:nth-child(3){animation-delay:-3.2s}
+.auth-card{position:relative;background:#ffffffd6;backdrop-filter:blur(18px);border:1px solid #ffffffb0;border-radius:28px;padding:30px;box-shadow:0 30px 70px #0e33262e;animation:cardIn .9s .35s var(--ease) backwards}
+.auth-card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--gold),var(--sprout),var(--leaf))}
+.auth-card h2{font-size:28px;color:var(--ink);margin:14px 0 6px}
+.auth-card .muted{color:var(--muted);font-size:14.5px}
+.auth-language{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.auth-language label{margin:0;font-size:13px}.auth-language select{width:auto;padding:8px 36px 8px 12px;font-size:14px}
+.auth-card input,.auth-card select{max-width:none}
+.auth-card .full{width:100%;margin:22px 0 8px;padding:15px}
+.switch-auth{text-align:center;margin-top:12px;font-size:14.5px}
+.text-button{border:0;background:none;color:var(--leaf2);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:48px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;background:none;color:#6c8272;border-radius:10px;cursor:pointer}
+.eye:hover{background:var(--mint);color:var(--ink2)}
+.eye::after{content:"";position:absolute;width:22px;height:2px;background:currentColor;border-radius:2px;transform:rotate(-45deg) scaleX(0);transition:transform .25s var(--ease)}
+.eye.on::after{transform:rotate(-45deg) scaleX(1)}
+.auth-message{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--mint);line-height:1.5}
+.auth-message.error{display:block;background:#fff0ec;color:#8a2d19;border:1px solid #f6cfc5;animation:shake .45s}
+.auth-message.success{display:block;background:var(--mint);color:var(--ink2)}
+.demo-warning{font-size:11.5px;line-height:1.55;color:#6d776e;margin-top:18px}
+#loginFormWrap,#registerFormWrap{animation:swap .5s var(--ease)}
+
+/* ---------- Profile ---------- */
+.profile-hero{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 12px 36px #174b3414;margin-bottom:22px}
+.profile-banner{position:relative;height:150px;overflow:hidden;background:linear-gradient(120deg,#0e3326,#1b6a43 60%,#2f8f55)}
+.profile-banner::before{content:"";position:absolute;right:8%;top:-34px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a8,#f4a62a 62%);box-shadow:0 0 0 18px #f4a62a24,0 0 0 40px #f4a62a12;animation:sunPulse 7s ease-in-out infinite}
+.profile-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 Q100 6 200 38 T400 38 V70 H0Z' fill='%239bdc6a' fill-opacity='.28'/%3E%3Cpath d='M0 52 Q100 26 200 52 T400 52 V70 H0Z' fill='%23ffffff' fill-opacity='.9'/%3E%3C/svg%3E") repeat-x;background-size:400px 56px;animation:drift 18s linear infinite}
+.profile-head{position:relative;display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 22px;padding:0 30px 26px}
+.avatar-xl{position:relative;flex:none;display:grid;place-items:center;width:112px;height:112px;margin-top:-56px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--sprout),var(--leaf),var(--gold));padding:5px;animation:ringSpin 10s linear infinite}
+.avatar-xl>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#fff6dd,#e6f3dc);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:38px;animation:ringSpin 10s linear infinite reverse}
+.profile-id{flex:1 1 220px;min-width:0;padding-top:12px}
+.profile-id h1{margin:0 0 4px;font-size:clamp(26px,4vw,36px);overflow-wrap:anywhere}
+.profile-id p{margin:0}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.profile-actions button.action{margin:0}
+.profile-actions .logout-btn{padding:12px 18px;border-radius:14px}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tile{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px #174b3410;animation:sprout .7s cubic-bezier(.2,1.3,.4,1) backwards;transition:transform .3s var(--ease),box-shadow .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 16px 34px #174b3420}
+.tile:nth-child(2){animation-delay:.07s}.tile:nth-child(3){animation-delay:.14s}.tile:nth-child(4){animation-delay:.21s}.tile:nth-child(5){animation-delay:.28s}.tile:nth-child(6){animation-delay:.35s}
+.t-ico{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#e9f6dd,#fff1cf);font-size:24px}
+.tile div{min-width:0}
+.tile small{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.tile b{display:block;font-size:16.5px;color:var(--ink);overflow-wrap:anywhere}
+#profileEdit{animation:swap .5s var(--ease)}
+#profileEdit .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+#profileEdit .btn-row .action{margin:0}
+#profileEdit .logout-btn{padding:12px 20px;border-radius:14px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;z-index:100;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;box-shadow:0 14px 34px #0e33264d;font-weight:600;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Motion ---------- */
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sprout{from{opacity:0;transform:translateY(28px) scale(.9) rotate(-2.5deg)}60%{opacity:1;transform:translateY(-4px) scale(1.02) rotate(.6deg)}to{opacity:1;transform:none}}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rise{from{transform:translateY(140px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 460px))}}
+@keyframes drift{from{background-position-x:0}to{background-position-x:-400px}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes swap{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes popIn{from{opacity:.3;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leafIn{to{transform:scale(1)}}
+@keyframes sunUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes logoSun{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes leafWiggle{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.08) rotate(-7deg)}65%{transform:scale(1.04) rotate(5deg)}}
+
+@media(max-width:800px){
+  .auth-screen{grid-template-columns:1fr;gap:10px;padding:22px 5% 40px}
+  .auth-brand{padding:10px}.auth-icon{width:70px;height:70px}
+  .auth-card{padding:24px}.auth-benefits{gap:7px}.auth-benefits>span{font-size:13px;padding:9px 12px}
+  .auth-sun{left:auto;right:8%;top:22px;width:84px;height:84px;box-shadow:0 0 0 12px #f4a62a24,0 0 0 28px #f4a62a12}
+  .hero::before{width:100px;height:100px;right:6%;top:24px;box-shadow:0 0 0 14px #f4a62a26,0 0 0 32px #f4a62a14}
+}
+@media(max-width:650px){
+  header{padding:10px 4% 8px}header h2{font-size:18px}header h2 .logo{width:36px;height:36px}
+  .profile-chip .small{display:none}.profile-chip{padding:3px}
+  .page{padding:26px 5%}nav button{padding:8px 13px;font-size:13.5px}.hero{padding:38px 6% 92px;border-radius:24px}
+  .panel{padding:20px}.profile-head{padding:0 20px 22px}.dashboard-welcome{padding:26px 22px}
+}
+
+/* ---------- Splash (logo first, then login) ---------- */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;color:#fff;cursor:pointer;
+  background:radial-gradient(720px 520px at 50% 42%,#1d6a43 0,#0e3326 72%);animation:irisOut .85s cubic-bezier(.7,0,.3,1) 3.4s forwards}
+.splash.skip{animation-delay:0s}
+.splash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 Q100 6 200 38 T400 38 V70 H0Z' fill='%239bdc6a' fill-opacity='.22'/%3E%3Cpath d='M0 52 Q100 26 200 52 T400 52 V70 H0Z' fill='%23f2f6ec' fill-opacity='.1'/%3E%3C/svg%3E") repeat-x;background-size:400px 90px;animation:drift 12s linear infinite}
+.splash-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+.splash .logo-wrap{position:relative;display:grid;place-items:center;width:150px;height:150px}
+.splash .logo-wrap::before,.splash .logo-wrap::after{content:"";position:absolute;inset:14px;border-radius:50%;border:2px solid #f4a62a88;opacity:0;animation:ping 1.5s cubic-bezier(.2,.6,.3,1) 1.15s 2}
+.splash .logo-wrap::after{animation-delay:1.55s}
+.splash .logo{width:120px;height:120px;filter:drop-shadow(0 18px 30px #0009)}
+.splash h1{color:#fff;font-size:clamp(28px,6vw,46px);line-height:1.1;margin:26px 0 10px;overflow:hidden;padding-bottom:4px}
+.splash h1 span{display:block;animation:textUp .8s cubic-bezier(.2,.9,.3,1) 1.35s backwards}
+.splash p{margin:0;color:#cfe8bf;font-size:13px;font-weight:600;animation:fadeUp .8s 1.75s backwards}
+.splash-bar{position:relative;width:150px;height:4px;margin-top:30px;border-radius:4px;background:#ffffff22;overflow:hidden;animation:fadeUp .5s 1.1s backwards}
+.splash-bar::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,var(--sprout),var(--gold));transform-origin:left;animation:fill 1.7s cubic-bezier(.5,0,.3,1) 1.15s backwards}
+@keyframes irisOut{0%{clip-path:circle(150% at 50% 45%)}100%{clip-path:circle(0% at 50% 45%);visibility:hidden}}
+@keyframes ping{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}
+@keyframes textUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* hold the app's own entrance animations until the splash lifts */
+body.splashing :is(.auth-screen,header,.page,.grass),
+body.splashing :is(.auth-screen,header,.page,.grass) *,
+body.splashing :is(.auth-screen,header,.page,.grass)::before,
+body.splashing :is(.auth-screen,header,.page,.grass)::after,
+body.splashing :is(.auth-screen,header,.page,.grass) *::before,
+body.splashing :is(.auth-screen,header,.page,.grass) *::after{animation-play-state:paused!important}
+
+/* ---------- App-style motion ---------- */
+body{overflow-x:hidden}
+header{transition:transform .45s var(--ease),box-shadow .3s}
+header.hide{transform:translateY(-112%)}
+body.logged-in header{animation:headerIn .7s var(--ease)}
+@keyframes headerIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.page.active.slide-fwd{animation:slideFwd .5s var(--ease)}
+.page.active.slide-back{animation:slideBack .5s var(--ease)}
+.page.active.slide-up{animation:slideUp .6s var(--ease)}
+@keyframes slideFwd{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(70px) scale(.985)}to{opacity:1;transform:none}}
+.page.active>.panel,.page.active>.profile-hero,.page.active>.dashboard-welcome,.page.active>.hero{animation:cardUp .65s .05s var(--ease) backwards}
+.page.active>.note{animation:cardUp .65s .18s var(--ease) backwards}
+@keyframes cardUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+nav button{transition:color .25s,transform .15s}
+nav button:active{transform:scale(.92)}
+.card:active,.dash-card:active{transform:scale(.97)}
+.tile:active{transform:scale(.97)}
+.profile-chip:active{transform:scale(.95)}
+.profile-chip.active{background:#fff;color:var(--ink);border-color:#fff}
+.logout-btn:active{transform:scale(.96)}
+.crop-card:active{transform:scale(.98)}
+
+/* ---------- Logout at the end of the profile page ---------- */
+.logout-zone{margin-top:28px;padding-top:22px;border-top:1px dashed #cfdcc9;display:flex;justify-content:center;animation:cardUp .65s .3s var(--ease) backwards}
+.logout-btn.big{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:440px;padding:15px 22px;border-radius:16px;background:#fff6f3;color:#8a2d19;border:1.5px solid #f1c9bd;font-size:16px}
+.logout-btn.big::before{content:"";width:19px;height:19px;margin-right:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a2d19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat}
+.logout-btn.big:hover{background:#8a2d19;color:#fff;border-color:#8a2d19;transform:translateY(-2px)}
+.logout-btn.big:hover::before{filter:brightness(0) invert(1)}
+
+@media(prefers-reduced-motion:reduce){
+  /* entrance animations stay; only endless loops stop */
+  .hero::before,.hero::after,.dashboard-welcome::after,.auth-sun,.profile-banner::before,.profile-banner::after,.cloud,.auth-benefits>span,.sway,.grass i,.avatar-xl,.avatar-xl>span,.logo .l-sun,.splash::after{animation-iteration-count:1!important}
+}
+
+
+/* ---------- Earth + leaf brand animation ---------- */
+.logo .earth-globe{transform-origin:31px 33px;animation:earthTurn 9s ease-in-out infinite}
+.logo .earth-lines{animation:earthLines 9s ease-in-out infinite}
+.logo .earth-leaf{transform-box:fill-box;transform-origin:0% 100%;animation:earthLeafMotion 4s .35s cubic-bezier(.2,.8,.3,1) both infinite}
+.logo .earth-circuit{stroke-dasharray:30;stroke-dashoffset:30;animation:circuitDraw 1.1s .7s ease-out forwards}
+@keyframes earthTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes earthLines{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes earthLeafGrow{from{transform:scale(.15) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes earthLeafMotion{0%{transform:scale(.15) rotate(-18deg);opacity:0}18%{transform:scale(1) rotate(0);opacity:1}58%{transform:scale(1) translateY(-1.5px) rotate(2deg);opacity:1}100%{transform:scale(1) translateY(0) rotate(0);opacity:1}}
+@keyframes circuitDraw{to{stroke-dashoffset:0}}
+/* ---------- Dark / light theme switch ---------- */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid #ffffff42;border-radius:999px;background:#ffffff14;color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .2s,background .25s,border-color .25s}
+.theme-toggle:hover{background:#ffffff27;transform:translateY(-1px)}
+.theme-toggle:active{transform:scale(.96)}
+.theme-icon{font-size:16px;line-height:1}
+.auth-theme-toggle{position:absolute;z-index:5;right:5%;top:22px;background:#ffffffd9;color:#174b34;border-color:#ffffff}
+.auth-theme-toggle:hover{background:#fff}
+body.theme-dark{
+  --mist:#101a16;--mint:#1c3428;--line:#2d4939;--muted:#b0c2b5;--text:#e7f0e8;
+  --ink:#e8f3e8;--ink2:#c8edcf;--green:#4fbd7a;--green2:#2f8f55;--pale:#1c3428;--white:#17251e;
+  background:radial-gradient(900px 520px at 92% -8%,#1a3a2b 0,transparent 62%),radial-gradient(700px 520px at -8% 38%,#332a18 0,transparent 58%),#101a16;
+  color:var(--text)
+}
+body.theme-dark h1,body.theme-dark .card h3,body.theme-dark .crop-card h3,
+body.theme-dark .tile b,body.theme-dark label,body.theme-dark .profile-id h1{color:var(--ink2)}
+body.theme-dark .card,body.theme-dark .panel,body.theme-dark .crop-card,
+body.theme-dark .profile-hero,body.theme-dark .tile{background:#192a21;border-color:#30483a;color:var(--text);box-shadow:0 10px 28px #0003}
+body.theme-dark .card p,body.theme-dark .crop-card p,body.theme-dark .muted,
+body.theme-dark .tile small,body.theme-dark .profile-id p{color:#b3c8b8}
+body.theme-dark .dashboard-welcome{background:linear-gradient(120deg,#203d2a,#3b3420);border-color:#3c5940}
+body.theme-dark .dashboard-welcome>p:first-child{background:#263c2d;color:#bfe9ad}
+body.theme-dark .profile-head{color:var(--text)}
+body.theme-dark .profile-banner{border-color:#30483a}
+body.theme-dark .profile-pill{background:#22382a;border-color:#405844;color:#e3f1e4}
+body.theme-dark .result{background:#1e3a2a;color:#e7f0e8;border-left-color:#69bd76}
+body.theme-dark .note{background:#382f1b;border-color:#66512a;color:#f7e7bd}
+body.theme-dark input,body.theme-dark select{background:#17251e;color:#edf6ed;border-color:#3a5945}
+body.theme-dark input::placeholder{color:#91a997}
+body.theme-dark select{background-color:#17251e}
+body.theme-dark input[type=file]{background:#1c3025}
+body.theme-dark input[type=file]::file-selector-button{background:#2c4b35;color:#e7f4e7}
+body.theme-dark .auth-screen{background:linear-gradient(180deg,#102b23 0%,#17291e 52%,#302819 100%)}
+body.theme-dark .auth-brand h1{color:#e5f4e6}
+body.theme-dark .auth-brand>p{color:#c0d6c6}
+body.theme-dark .auth-brand .eyebrow{background:#213d2e;color:#bde6b3}
+body.theme-dark .auth-benefits>span{background:#20372a;border-color:#365541;color:#e5f2e6}
+body.theme-dark .auth-card{background:#18271fdf;border-color:#3a5544}
+body.theme-dark .auth-card h2{color:#e4f4e5}
+body.theme-dark .auth-card .muted{color:#b0c4b5}
+body.theme-dark .auth-card input,body.theme-dark .auth-card select{background:#111f18;color:#edf6ed;border-color:#3a5945}
+body.theme-dark .demo-warning{color:#a9bcae}
+body.theme-dark .profile-hero{background:#192a21}
+body.theme-dark .avatar-xl>span{background:linear-gradient(135deg,#4c4326,#294631);color:#eff8ed}
+body.theme-dark .t-ico,body.theme-dark .card .ico{background:linear-gradient(135deg,#294b34,#4b3d21)}
+body.theme-dark .logout-btn.big{background:#392622;color:#ffb9a7;border-color:#684138}
+body.theme-dark .logout-btn.big:hover{background:#8a2d19;color:#fff}
+body.theme-dark .logout-zone{border-color:#405345}
+body.theme-dark footer{background:#09140f}
+body.theme-dark .auth-theme-toggle{background:#213c2d;color:#e9f5e8;border-color:#46664c}
+body.theme-dark .profile-banner::after{opacity:.65}
+@media(max-width:650px){
+  .theme-toggle{padding:7px 9px;gap:4px;font-size:12px;min-height:36px}
+  .auth-theme-toggle{right:4%;top:12px}
+  .auth-theme-toggle .theme-label{display:inline}
+  header .top-actions{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo .earth-globe,.logo .earth-lines,.logo .earth-leaf,.logo .earth-circuit{animation:none!important}
+}
+
+
+/* Smart notification center */
+.notification-bell{position:relative;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #ffffff42;border-radius:999px;background:#ffffff14;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}
+.notification-bell:hover{background:#ffffff27;transform:translateY(-1px)}
+.notification-count{display:none;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#ff5b4d;color:white;font-size:11px;font-weight:900}
+.notification-count.visible{display:inline-flex}
+.notification-panel{position:fixed;z-index:150;top:82px;right:4%;width:min(410px,92vw);max-height:calc(100vh - 105px);overflow:auto;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--white);color:var(--text);box-shadow:0 22px 65px #0003;display:none;animation:notificationIn .22s ease-out}
+.notification-panel.open{display:block}
+@keyframes notificationIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.notification-feedback{display:none;padding:10px 12px;margin:10px 0;border-radius:12px;background:var(--pale);border:1px solid var(--line);color:var(--text);font-size:12px;line-height:1.45}.notification-feedback.show{display:block}
+.notification-head{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px}
+.notification-head h3{margin:0;color:var(--ink)}
+.notification-close{border:0;border-radius:10px;padding:7px 10px;background:var(--pale);color:var(--text);cursor:pointer;font-size:18px}
+.notification-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.notification-tools button,.notification-reminder button{border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--pale);color:var(--text);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.notification-tools button.primary{background:var(--green2);color:#fff;border-color:transparent}
+.notification-demo{padding:12px;margin:12px 0;border-radius:14px;background:var(--mist);border:1px solid var(--line)}
+.notification-demo label{display:block;margin-bottom:6px;font-size:12px;font-weight:800;color:var(--ink)}
+.notification-demo input{width:100%;box-sizing:border-box;margin-bottom:8px}
+.notification-reminder{display:flex;gap:7px;flex-wrap:wrap}
+.notification-list{display:grid;gap:9px}
+.notification-item{display:grid;grid-template-columns:34px 1fr;gap:9px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--mist)}
+.notification-item.unread{border-left:4px solid #e5a329;background:color-mix(in srgb,var(--mist) 88%,#e5a329 12%)}
+.notification-item .n-icon{font-size:23px}
+.notification-item strong{display:block;font-size:13px;color:var(--ink);margin-bottom:3px}
+.notification-item p{font-size:12px;line-height:1.45;margin:0;color:var(--text)}
+.notification-item small{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.notification-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px}
+.notification-footnote{font-size:10px;line-height:1.45;color:var(--muted);margin:12px 0 0}
+body.theme-dark .notification-panel{background:#192a21;border-color:#30483a;color:var(--text)}
+body.theme-dark .notification-item,body.theme-dark .notification-demo{background:#14231b;border-color:#30483a}
+@media(max-width:650px){.notification-bell{min-height:36px;padding:7px 9px;font-size:12px}.notification-panel{top:72px;right:4%;padding:14px}.notification-bell .bell-label{display:none}}
+@media(prefers-reduced-motion:reduce){.notification-panel{animation:none}}
+
+
+/* ---------- Farm cartoon splash + image logo ---------- */
+img.logo{display:block;object-fit:contain;height:auto;overflow:visible}
+header h2 .logo{width:46px;height:auto;max-height:46px}
+.auth-icon .logo{height:100%}
+.splash .logo-wrap{display:none}
+.splash .fs-logo{width:92px;height:auto;margin-bottom:6px;filter:drop-shadow(0 12px 22px #0009);animation:bob 2.6s ease-in-out infinite}
+.splash h1{margin:10px 0 6px}
+.splash .fs-scene{width:min(92vw,720px);height:auto;margin-top:22px;border-radius:26px;border:3px solid #ffffff55;box-shadow:0 22px 50px #0007;overflow:hidden}
+.splash .splash-bar{margin-top:22px}
+.fs-sun{transform-box:fill-box;transform-origin:center}.fs-rays{transform-box:view-box;transform-origin:640px 50px;animation:ringSpin 9s linear infinite}
+.fs-cloud{animation:fsCloud 14s linear infinite}.fs-cloud.c2{animation-duration:20s;animation-delay:-8s}.fs-cloud.c1{animation-delay:-4s}
+@keyframes fsCloud{from{transform:translateX(-200px)}to{transform:translateX(780px)}}
+.fs-tractor-pass{animation:fsDrive 3.8s .3s linear both}
+@keyframes fsDrive{from{transform:translateX(-150px)}to{transform:translateX(780px)}}
+.fs-soil,.fs-soil-lines{transform-box:view-box;transform-origin:0 0;transform:scaleX(0);animation:fsPlow 2.94s .79s linear forwards}
+@keyframes fsPlow{to{transform:scaleX(1)}}
+.fs-bob{animation:fsBob .28s ease-in-out infinite alternate}
+@keyframes fsBob{from{transform:translateY(0)}to{transform:translateY(-1.8px)}}
+.fs-wheel{transform-box:fill-box;transform-origin:center;animation:ringSpin .78s linear infinite}.fs-wheel.small{animation-duration:.46s}
+.fs-smoke circle{animation:fsPuff 1.1s ease-out infinite}.fs-smoke circle:nth-child(2){animation-delay:.36s}.fs-smoke circle:nth-child(3){animation-delay:.72s}
+@keyframes fsPuff{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-18px,-26px) scale(2.2)}}
+.fs-sp{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);animation:fsGrow .6s var(--d) cubic-bezier(.3,1.7,.5,1) forwards,fsSway 1.8s calc(var(--d) + .7s) ease-in-out infinite alternate}
+@keyframes fsGrow{to{transform:scale(1)}}
+@keyframes fsSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:650px){.splash .fs-logo{width:74px}.splash .fs-scene{border-radius:18px}}
+/* header: profile at far left, brand next to it, language / theme / alerts on the right */
+header>.profile-chip{order:0;flex:none}
+header>h2{order:1}
+header>#language{order:2}
+header>.top-actions{order:3}
+header>nav{order:4}
+
+/* logo-only splash */
+.splash .fs-logo{width:150px;margin:0 0 4px;animation:lgIn 1s cubic-bezier(.2,1.3,.4,1) both,lgFloat 3s 1s ease-in-out infinite;filter:drop-shadow(0 16px 30px #000a)}
+.splash-inner::before{content:"";position:absolute;top:18px;left:50%;width:190px;height:190px;margin-left:-95px;border-radius:50%;border:2px solid #9bdc6a88;opacity:0;animation:ping 1.6s cubic-bezier(.2,.6,.3,1) .9s 2}
+.splash h1 span{animation-delay:.9s}.splash p{animation-delay:1.2s}.splash-bar{animation-delay:.7s}.splash-bar::after{animation:fill 1.9s cubic-bezier(.5,0,.3,1) .8s backwards}
+@keyframes lgIn{from{opacity:0;transform:scale(.6) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:650px){.splash .fs-logo{width:128px}}
+
+/* profile to the right, brand left */
+header>.profile-chip{order:3}
+header>h2{order:0}header>#language{order:1}header>.top-actions{order:2}
+/* HD splash logo */
+.splash .fs-logo{width:190px;image-rendering:auto}
+.splash .fs-logo{animation:lgIn 1s cubic-bezier(.2,1.3,.4,1) both,lgFloat 3s 1s ease-in-out infinite,lgGlow 3s 1s ease-in-out infinite}
+@keyframes lgGlow{0%,100%{filter:drop-shadow(0 16px 30px #000a) drop-shadow(0 0 0 #9bdc6a00)}50%{filter:drop-shadow(0 20px 34px #000a) drop-shadow(0 0 22px #9bdc6a88)}}
+.splash-inner::before{width:240px;height:240px;margin-left:-120px;top:10px}
+@media(max-width:650px){.splash .fs-logo{width:160px}.splash-inner::before{width:200px;height:200px;margin-left:-100px}}
+@media(max-width:650px){header{gap:8px 6px}header h2{font-size:14px;gap:6px}header h2 .logo{width:36px;max-height:40px}#language{padding:7px 22px 7px 9px;font-size:12px;background-position:right 7px center}.theme-toggle .theme-label{display:none}.theme-toggle{padding:7px 10px}}
+@media(max-width:480px){header h2 span{display:none}header h2 .logo{width:40px;max-height:44px}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash" role="presentation"><div class="splash-inner"><img class="logo fs-logo" data-logo data-hd alt="Smart Farming logo" width="120" height="120"><h1><span data-en="Smart Farming Assistant" data-ta="ஸ்மார்ட் ஃபார்மிங் அசிஸ்டென்ட்">Smart Farming Assistant</span></h1><p data-en="SMART AGRICULTURE TECHNOLOGY" data-ta="ஸ்மார்ட் விவசாய தொழில்நுட்பம்">SMART AGRICULTURE TECHNOLOGY</p><div class="splash-bar"></div></div></div>
+<script>(function(){var b=document.body,s=document.getElementById("splash"),t1,t2;b.classList.add("splashing");function end(){b.classList.remove("splashing")}function rm(){if(s&&s.parentNode)s.parentNode.removeChild(s)}t1=setTimeout(end,3450);t2=setTimeout(rm,4700);s.addEventListener("click",function(){clearTimeout(t1);clearTimeout(t2);s.classList.add("skip");end();setTimeout(rm,900)});})();</script>
+
+<section id="authScreen" class="auth-screen">
+  <button type="button" id="themeToggleAuth" class="theme-toggle auth-theme-toggle" onclick="toggleTheme()" aria-label="Switch to dark theme"><span class="theme-icon">🌙</span><span class="theme-label">Dark mode</span></button>
+  <div class="auth-sun" aria-hidden="true"></div><span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span>
+  <svg class="scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 190C240 110 480 200 720 150C960 100 1200 190 1440 140V440H0Z" fill="#cfe8b6"/><path d="M0 250C260 190 520 270 780 225C1040 180 1240 260 1440 220V440H0Z" fill="#a8d78a"/><path d="M0 312C300 282 600 332 900 302C1150 277 1300 322 1440 297V440H0Z" fill="#5fae62"/><path d="M0 340C300 318 620 362 940 336C1180 316 1320 350 1440 334V440H0Z" fill="#3f9355"/><path d="M-20 356 Q720 316 1460 356" fill="none" stroke="#0e3326" stroke-opacity=".16" stroke-width="2"/><path d="M-20 378 Q720 338 1460 378" fill="none" stroke="#0e3326" stroke-opacity=".16" stroke-width="2"/><path d="M-20 402 Q720 362 1460 402" fill="none" stroke="#0e3326" stroke-opacity=".16" stroke-width="2"/><path d="M-20 426 Q720 386 1460 426" fill="none" stroke="#0e3326" stroke-opacity=".16" stroke-width="2"/><g transform="translate(-20,350) scale(0.85)"><g class="sp" style="--d:0.54s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(120,350) scale(0.85)"><g class="sp" style="--d:0.66s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(260,350) scale(0.85)"><g class="sp" style="--d:0.89s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(400,350) scale(0.85)"><g class="sp" style="--d:0.98s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(540,350) scale(0.85)"><g class="sp" style="--d:1.2s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(680,350) scale(0.85)"><g class="sp" style="--d:1.35s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(820,350) scale(0.85)"><g class="sp" style="--d:1.48s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(960,350) scale(0.85)"><g class="sp" style="--d:1.69s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1100,350) scale(0.85)"><g class="sp" style="--d:1.8s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1240,350) scale(0.85)"><g class="sp" style="--d:2.02s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1380,350) scale(0.85)"><g class="sp" style="--d:2.14s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(25,372) scale(1.1)"><g class="sp" style="--d:0.72s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(159,372) scale(1.1)"><g class="sp" style="--d:0.92s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(293,372) scale(1.1)"><g class="sp" style="--d:1.13s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(427,372) scale(1.1)"><g class="sp" style="--d:1.2s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(561,372) scale(1.1)"><g class="sp" style="--d:1.37s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(695,372) scale(1.1)"><g class="sp" style="--d:1.58s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(829,372) scale(1.1)"><g class="sp" style="--d:1.77s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(963,372) scale(1.1)"><g class="sp" style="--d:1.89s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1097,372) scale(1.1)"><g class="sp" style="--d:2.02s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1231,372) scale(1.1)"><g class="sp" style="--d:2.25s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1365,372) scale(1.1)"><g class="sp" style="--d:2.3s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(-20,396) scale(1.4)"><g class="sp" style="--d:0.96s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(108,396) scale(1.4)"><g class="sp" style="--d:1.02s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(236,396) scale(1.4)"><g class="sp" style="--d:1.16s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(364,396) scale(1.4)"><g class="sp" style="--d:1.3s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(492,396) scale(1.4)"><g class="sp" style="--d:1.48s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(620,396) scale(1.4)"><g class="sp" style="--d:1.69s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(748,396) scale(1.4)"><g class="sp" style="--d:1.76s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(876,396) scale(1.4)"><g class="sp" style="--d:1.96s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1004,396) scale(1.4)"><g class="sp" style="--d:2.12s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1132,396) scale(1.4)"><g class="sp" style="--d:2.24s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1260,396) scale(1.4)"><g class="sp" style="--d:2.41s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1388,396) scale(1.4)"><g class="sp" style="--d:2.51s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(25,420) scale(1.75)"><g class="sp" style="--d:1.08s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(147,420) scale(1.75)"><g class="sp" style="--d:1.24s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(269,420) scale(1.75)"><g class="sp" style="--d:1.44s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(391,420) scale(1.75)"><g class="sp" style="--d:1.55s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(513,420) scale(1.75)"><g class="sp" style="--d:1.68s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(635,420) scale(1.75)"><g class="sp" style="--d:1.86s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(757,420) scale(1.75)"><g class="sp" style="--d:1.99s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(879,420) scale(1.75)"><g class="sp" style="--d:2.11s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1001,420) scale(1.75)"><g class="sp" style="--d:2.32s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1123,420) scale(1.75)"><g class="sp" style="--d:2.45s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1245,420) scale(1.75)"><g class="sp" style="--d:2.54s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g><g transform="translate(1367,420) scale(1.75)"><g class="sp" style="--d:2.72s"><path d="M0 0V-17" stroke="#2f7a45" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -8C-9 -8 -13 -14 -13 -21C-5 -21 0 -16 0 -8Z" fill="#7fcb5a"/><path d="M0 -11C0 -18 5 -23 13 -23C13 -15 8 -11 0 -11Z" fill="#b7e686"/></g></g></svg>
+  <div class="auth-brand">
+    <div class="auth-icon"><img class="logo" data-logo alt="Smart Farming logo" width="120" height="120"></div>
+    <p class="eyebrow" data-en="SMART AGRICULTURE TECHNOLOGY" data-ta="நவீன விவசாயத் தொழில்நுட்பம்">SMART AGRICULTURE TECHNOLOGY</p>
+    <h1 data-en="Smart Farming Assistant" data-ta="ஸ்மார்ட் விவசாய உதவியாளர்">Smart Farming Assistant</h1>
+    <p data-en="Practical farming guidance for farmers — in English and Tamil." data-ta="விவசாயிகளுக்கான பயனுள்ள வழிகாட்டுதல் — தமிழ் மற்றும் ஆங்கிலத்தில்.">Practical farming guidance for farmers — in English and Tamil.</p>
+    <div class="auth-benefits">
+      <span>🌾 <span data-en="Crop suggestions" data-ta="பயிர் பரிந்துரைகள்">Crop suggestions</span></span>
+      <span>🌦️ <span data-en="Weather information" data-ta="வானிலைத் தகவல்">Weather information</span></span>
+      <span>💧 <span data-en="Watering guidance" data-ta="நீர்ப்பாசன வழிகாட்டி">Watering guidance</span></span>
+    </div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-language">
+      <label for="authLanguage" data-en="Language" data-ta="மொழி">Language</label>
+      <select id="authLanguage" onchange="setLanguage(this.value)">
+        <option value="en">English</option><option value="ta">தமிழ்</option>
+      </select>
+    </div>
+    <div id="loginFormWrap">
+      <h2 data-en="Farmer Login" data-ta="விவசாயி உள்நுழைவு">Farmer Login</h2>
+      <p class="muted" data-en="Sign in to open your farming dashboard." data-ta="உங்கள் விவசாய டாஷ்போர்டைத் திறக்க உள்நுழையவும்.">Sign in to open your farming dashboard.</p>
+      <form id="loginForm" onsubmit="loginFarmer(event)">
+        <label for="loginId" data-en="Mobile number or email" data-ta="மொபைல் எண் அல்லது மின்னஞ்சல்">Mobile number or email</label>
+        <input id="loginId" autocomplete="username" required placeholder="Mobile number or email">
+        <label for="loginPassword" data-en="Password" data-ta="கடவுச்சொல்">Password</label>
+        <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button type="button" class="eye" onclick="togglePw(this)" aria-label="Show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="action full" type="button" onclick="sendForm(this)" data-en="Login" data-ta="உள்நுழை">Login</button>
+      </form>
+      <p class="switch-auth"><span data-en="New farmer?" data-ta="புதிய விவசாயியா?">New farmer?</span> <button type="button" class="text-button" onclick="showRegister()" data-en="Create an account" data-ta="கணக்கை உருவாக்கு">Create an account</button></p>
+    </div>
+    <div id="registerFormWrap" hidden>
+      <h2 data-en="Farmer Registration" data-ta="விவசாயி பதிவு">Farmer Registration</h2>
+      <p class="muted" data-en="Enter your details to create a demo account." data-ta="மாதிரி கணக்கை உருவாக்க உங்கள் விவரங்களை உள்ளிடவும்.">Enter your details to create a demo account.</p>
+      <form id="registerForm" onsubmit="registerFarmer(event)">
+        <label for="farmerName" data-en="Full name" data-ta="முழுப் பெயர்">Full name</label>
+        <input id="farmerName" required autocomplete="name" placeholder="Farmer name">
+        <div class="grid-form">
+          <div><label for="farmerMobile" data-en="Mobile number" data-ta="மொபைல் எண்">Mobile number</label><input id="farmerMobile" required inputmode="tel" pattern="[0-9 +\(\)\-]{8,16}" placeholder="Mobile number"></div>
+          <div><label for="farmerEmail" data-en="Email (optional)" data-ta="மின்னஞ்சல் (விருப்பம்)">Email (optional)</label><input id="farmerEmail" type="email" placeholder="name@example.com"></div>
+        </div>
+        <div class="grid-form">
+          <div><label for="farmerDistrict" data-en="District" data-ta="மாவட்டம்">District</label>
+            <select id="farmerDistrict"><option>Thoothukudi</option><option>Tirunelveli</option><option>Tenkasi</option><option>Madurai</option><option>Virudhunagar</option><option>Coimbatore</option><option>Other</option></select>
+          </div>
+          <div><label for="farmerVillage" data-en="Village / Town" data-ta="கிராமம் / நகரம்">Village / Town</label><input id="farmerVillage" placeholder="Village or town"></div>
+        </div>
+        <div class="grid-form">
+          <div><label for="farmerLand" data-en="Farm land area (optional)" data-ta="நில அளவு (விருப்பம்)">Farm land area (optional)</label><input id="farmerLand" placeholder="e.g. 1 acre"></div>
+          <div><label for="farmerSoil" data-en="Soil type" data-ta="மண் வகை">Soil type</label><select id="farmerSoil"><option value="red">Red soil / செம்மண்</option><option value="black">Black soil / கரிசல் மண்</option><option value="loamy">Loamy soil / வண்டல் மண்</option><option value="clay">Clay soil / களிமண்</option><option value="sandy">Sandy soil / மணல் மண்</option><option value="unknown">Not sure / தெரியவில்லை</option></select></div>
+        </div>
+        <label for="registerPassword" data-en="Create password" data-ta="கடவுச்சொல்லை உருவாக்கவும்">Create password</label>
+        <div class="pw-wrap"><input id="registerPassword" type="password" required minlength="4" autocomplete="new-password" placeholder="At least 4 characters"><button type="button" class="eye" onclick="togglePw(this)" aria-label="Show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="action full" type="button" onclick="sendForm(this)" data-en="Create Account" data-ta="கணக்கை உருவாக்கு">Create Account</button>
+      </form>
+      <p class="switch-auth"><span data-en="Already registered?" data-ta="ஏற்கனவே பதிவு செய்துள்ளீர்களா?">Already registered?</span> <button type="button" class="text-button" onclick="showLogin()" data-en="Login" data-ta="உள்நுழை">Login</button></p>
+    </div>
+    <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+    <p class="demo-warning" data-en="Prototype note: first-time visitors create an account; after logout, use the same registered mobile/email and password to log in. Demo details stay in this browser only. Do not use a real password or sensitive personal information." data-ta="மாதிரி குறிப்பு: முதல் முறை கணக்கை உருவாக்கவும்; வெளியேறிய பிறகு பதிவு செய்த அதே மொபைல்/மின்னஞ்சல் மற்றும் கடவுச்சொல்லைப் பயன்படுத்தி உள்நுழையவும். டெமோ விவரங்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். உண்மையான கடவுச்சொல் அல்லது முக்கியமான தனிப்பட்ட தகவல்களைப் பயன்படுத்த வேண்டாம்.">Prototype note: first-time visitors create an account; after logout, use the same registered mobile/email and password to log in. Demo details stay in this browser only. Do not use a real password or sensitive personal information.</p>
+  </div>
+</section>
+
+<header>
+  <button type="button" class="profile-chip" onclick="showPage('profile')" aria-label="Open profile"><span class="avatar" id="headerAvatar">F</span><span id="headerFarmerName" class="small"></span></button>
+  <h2><img class="logo" data-logo alt="Smart Farming logo" width="120" height="120"><span data-en="Smart Farming" data-ta="நவீன விவசாயம்">Smart Farming</span></h2>
+  <select id="language" aria-label="Language" onchange="setLanguage(this.value)">
+    <option value="en">🌐 English</option><option value="ta">🌐 தமிழ்</option>
+  </select>
+  <div class="top-actions">
+    <button type="button" id="themeToggleHeader" class="theme-toggle" onclick="toggleTheme()" aria-label="Switch theme"><span class="theme-icon">🌙</span><span class="theme-label">Dark</span></button>
+    <button type="button" id="notificationBell" class="notification-bell" onclick="toggleNotifications()" aria-label="Open notifications" aria-expanded="false"><span>🔔</span><span class="bell-label" data-en="Alerts" data-ta="அறிவிப்புகள்">Alerts</span><span id="notificationCount" class="notification-count">0</span></button>
+    
+  </div>
+  <nav>
+    <span class="nav-pill" aria-hidden="true"></span>
+    <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)" data-en="Dashboard" data-ta="டாஷ்போர்டு">Dashboard</button>
+    <button class="active" data-page="home" onclick="showPage('home',this)" data-en="Home" data-ta="முகப்பு">Home</button>
+    <button data-page="crop" onclick="showPage('crop',this)" data-en="Crop Guide" data-ta="பயிர் வழிகாட்டி">Crop Guide</button>
+    <button data-page="soil" onclick="showPage('soil',this)" data-en="Soil Analysis" data-ta="மண் பகுப்பாய்வு">Soil Analysis</button>
+    <button data-page="water" onclick="showPage('water',this)" data-en="Irrigation" data-ta="நீர்ப்பாசனம்">Irrigation</button>
+    <button data-page="weather" onclick="showPage('weather',this)" data-en="Weather" data-ta="வானிலை">Weather</button>
+    <button data-page="leaf" onclick="showPage('leaf',this)" data-en="Leaf Check" data-ta="இலைப் பரிசோதனை">Leaf Check</button>
+    <button data-page="fertilizer" onclick="showPage('fertilizer',this)" data-en="Fertilizer Guide" data-ta="உர வழிகாட்டி">Fertilizer Guide</button>
+    <button data-page="about" onclick="showPage('about',this)" data-en="About" data-ta="திட்டம்">About</button>
+  </nav>
+</header>
+
+<div id="notificationPanel" class="notification-panel" role="dialog" aria-modal="false" aria-labelledby="notificationTitle">
+  <div class="notification-head"><h3 id="notificationTitle" data-en="🔔 Smart Notifications" data-ta="🔔 ஸ்மார்ட் அறிவிப்புகள்">🔔 Smart Notifications</h3><button type="button" class="notification-close" onclick="toggleNotifications(false)" aria-label="Close notifications">×</button></div>
+  <div id="notificationFeedback" class="notification-feedback" role="status" aria-live="polite"></div>
+  <p class="muted" style="font-size:12px;margin:0" data-en="Alerts automatically use the values from Irrigation and Weather. No separate alert values are needed." data-ta="Irrigation மற்றும் Weather பக்கங்களில் உள்ள மதிப்புகளை வைத்து எச்சரிக்கைகள் தானாக வரும். தனியாக alert மதிப்புகள் உள்ளிட வேண்டியதில்லை.">Alerts automatically use the values from Irrigation and Weather.</p>
+  <div class="notification-demo">
+    <div class="grid-form" style="gap:8px">
+      <div><label data-en="Current soil moisture" data-ta="தற்போதைய மண் ஈரப்பதம்">Current soil moisture</label><strong id="notificationMoistureValue">45%</strong></div>
+      <div><label data-en="Current temperature" data-ta="தற்போதைய வெப்பநிலை">Current temperature</label><strong id="notificationTemperatureValue">31°C</strong></div>
+    </div>
+    <p class="muted" style="font-size:12px;margin:8px 0 10px" data-en="Automatic thresholds: moisture below 30% and temperature at or above 35°C." data-ta="தானியங்கி வரம்புகள்: ஈரப்பதம் 30%-க்கு கீழ்; வெப்பநிலை 35°C அல்லது அதற்கு மேல்.">Automatic thresholds: moisture below 30% and temperature at or above 35°C.</p>
+    <div class="notification-tools" style="margin:0"><button type="button" class="primary" onclick="checkSmartAlerts(false)" data-en="Check Now" data-ta="இப்போது சரிபார்">Check Now</button><button type="button" onclick="markAllNotificationsRead()" data-en="Mark all read" data-ta="அனைத்தையும் படித்ததாகக் குறி">Mark all read</button></div>
+  </div>
+  <div class="notification-reminder"><button type="button" onclick="scheduleIrrigationReminder(30)" data-en="💧 Remind in 30 min" data-ta="💧 30 நிமிடத்தில் நினைவூட்டு">💧 Remind in 30 min</button><button type="button" onclick="scheduleIrrigationReminder(60)" data-en="⏰ Remind in 1 hour" data-ta="⏰ 1 மணி நேரத்தில் நினைவூட்டு">⏰ Remind in 1 hour</button></div>
+  <div class="notification-tools"><button type="button" onclick="markAllNotificationsRead()" data-en="✓ Read all" data-ta="✓ அனைத்தையும் படித்தது">✓ Read all</button><button type="button" onclick="clearNotifications()" data-en="Clear all" data-ta="அனைத்தையும் அழி">Clear all</button></div>
+  <div id="notificationList" class="notification-list" aria-live="polite"></div>
+  <p class="notification-footnote" data-en="Prototype: moisture and temperature are editable demo values, not real sensor readings. Reminders work only while this page remains open." data-ta="மாதிரி திட்டம்: ஈரப்பதம் மற்றும் வெப்பநிலை மாதிரி மதிப்புகள்; உண்மையான சென்சார் அளவுகள் அல்ல. பக்கம் திறந்திருக்கும்போது மட்டுமே நினைவூட்டல்கள் செயல்படும்.">Prototype: these are not real sensor readings.</p>
+</div>
+
+<section id="dashboard" class="page active">
+  <div class="dashboard-welcome">
+    <p data-en="FARMER DASHBOARD" data-ta="விவசாயி டாஷ்போர்டு">FARMER DASHBOARD</p>
+    <h1><span data-en="Welcome" data-ta="வரவேற்கிறோம்">Welcome</span>, <span id="welcomeFarmerName">Farmer</span>! <span class="sway">🌾</span></h1>
+    <p data-en="Your farming tools are ready. Choose a feature to get started." data-ta="உங்கள் விவசாயக் கருவிகள் தயார். தொடங்க ஒரு வசதியைத் தேர்ந்தெடுக்கவும்.">Your farming tools are ready. Choose a feature to get started.</p>
+    <div id="farmerProfileSummary" class="profile-strip"></div>
+  </div>
+  <h2 data-en="Your Farming Tools" data-ta="உங்கள் விவசாயக் கருவிகள்">Your Farming Tools</h2>
+  <div class="cards">
+    <div class="card dash-card" onclick="showPage('crop')"><span class="ico">🌱</span><h3 data-en="Crop Recommendation" data-ta="பயிர் பரிந்துரை">Crop Recommendation</h3><p data-en="Select district, soil, season and water availability." data-ta="மாவட்டம், மண், பருவம், நீர் கிடைக்கும் அளவைத் தேர்ந்தெடுக்கவும்.">Select district, soil, season and water availability.</p></div>
+    <div class="card dash-card" onclick="showPage('soil')"><span class="ico">🧪</span><h3 data-en="Soil Analysis" data-ta="மண் பகுப்பாய்வு">Soil Analysis</h3><p data-en="Check what a soil pH reading may mean." data-ta="மண் pH அளவு என்ன பொருள் தருகிறது என்பதைப் பாருங்கள்.">Check what a soil pH reading may mean.</p></div>
+    <div class="card dash-card" onclick="showPage('water')"><span class="ico">💧</span><h3 data-en="Irrigation Guide" data-ta="நீர்ப்பாசன வழிகாட்டி">Irrigation Guide</h3><p data-en="View the sample moisture-based guide." data-ta="மாதிரி ஈரப்பத வழிகாட்டியைப் பாருங்கள்.">View the sample moisture-based guide.</p></div>
+    <div class="card dash-card" onclick="showPage('weather')"><span class="ico">🌦️</span><h3 data-en="Weather Information" data-ta="வானிலைத் தகவல்">Weather Information</h3><p data-en="View sample weather information." data-ta="மாதிரி வானிலைத் தகவலைப் பாருங்கள்.">View sample weather information.</p></div>
+    <div class="card dash-card" onclick="showPage('fertilizer')"><span class="ico">🌿</span><h3 data-en="Fertilizer Guide" data-ta="உர வழிகாட்டி">Fertilizer Guide</h3><p data-en="See general nutrient guidance by crop." data-ta="பயிருக்கு ஏற்ப பொதுவான ஊட்டச்சத்து வழிகாட்டலைப் பாருங்கள்.">See general nutrient guidance by crop.</p></div>
+    <div class="card dash-card" onclick="showPage('leaf')"><span class="ico">🍃</span><h3 data-en="Leaf Image Preview" data-ta="இலைப் பட முன்னோட்டம்">Leaf Image Preview</h3><p data-en="Preview a plant image; this does not diagnose disease." data-ta="தாவரப் படத்தைப் பார்க்கலாம்; இது நோயைக் கண்டறியாது.">Preview a plant image; this does not diagnose disease.</p></div>
+  </div>
+  <div class="note" data-en="Reminder: recommendations on this student prototype are illustrative. Confirm crop choices and fertilizer needs with a soil test and your local Agriculture Department / KVK." data-ta="நினைவூட்டல்: இந்த மாணவர் மாதிரியில் உள்ள பரிந்துரைகள் விளக்கத்திற்கானவை. பயிர் தேர்வு மற்றும் உரத் தேவைகளை மண் பரிசோதனை மற்றும் உள்ளூர் வேளாண் துறை / KVK மூலம் உறுதிப்படுத்தவும்.">Reminder: recommendations on this student prototype are illustrative.</div>
+</section>
+
+<section id="home" class="page">
+  <div class="hero">
+    <p data-en="SMART AGRICULTURE TECHNOLOGY" data-ta="நவீன விவசாயத் தொழில்நுட்பம்">SMART AGRICULTURE TECHNOLOGY</p>
+    <h1 data-en="Grow Smarter. Farm Better. 🌾" data-ta="அறிவார்ந்த விவசாயம் செய்வோம்! 🌾">Grow Smarter. Farm Better. 🌾</h1>
+    <p data-en="A bilingual farming demo with crop guidance, soil information and farm tools." data-ta="பயிர் வழிகாட்டுதல், மண் தகவல்கள் மற்றும் விவசாயக் கருவிகள் கொண்ட இருமொழி மாதிரி இணையதளம்.">A bilingual farming demo with crop guidance, soil information and farm tools.</p>
+    <button class="action" onclick="showPage('crop')" data-en="Explore Crop Guide →" data-ta="பயிர் வழிகாட்டியைப் பார்க்க →">Explore Crop Guide →</button>
+  </div>
+  <h2 data-en="Explore Features" data-ta="வசதிகளைப் பாருங்கள்">Explore Features</h2>
+  <div class="cards">
+    <div class="card" onclick="showPage('crop')"><span class="ico">🌾</span><h3 data-en="Crop Recommendation" data-ta="பயிர் பரிந்துரை">Crop Recommendation</h3><p data-en="Sample crop suggestions based on soil and season." data-ta="மண் மற்றும் பருவத்தை அடிப்படையாகக் கொண்ட மாதிரிப் பரிந்துரைகள்.">Sample crop suggestions based on soil and season.</p></div>
+    <div class="card" onclick="showPage('soil')"><span class="ico">🧪</span><h3 data-en="Soil Analysis" data-ta="மண் பகுப்பாய்வு">Soil Analysis</h3><p data-en="Understand the meaning of soil pH." data-ta="மண்ணின் pH அளவைப் புரிந்துகொள்ளுங்கள்.">Understand the meaning of soil pH.</p></div>
+    <div class="card" onclick="showPage('water')"><span class="ico">💧</span><h3 data-en="Irrigation Guide" data-ta="நீர்ப்பாசன வழிகாட்டி">Irrigation Guide</h3><p data-en="View a sample moisture-based guide." data-ta="மண் ஈரப்பதத்தை அடிப்படையாகக் கொண்ட மாதிரி வழிகாட்டி.">View a sample moisture-based guide.</p></div>
+    <div class="card" onclick="showPage('weather')"><span class="ico">☀️</span><h3 data-en="Weather" data-ta="வானிலை">Weather</h3><p data-en="Sample weather cards and API integration note." data-ta="மாதிரி வானிலை விவரங்கள் மற்றும் API தகவல்.">Sample weather cards and API integration note.</p></div>
+    <div class="card" onclick="showPage('leaf')"><span class="ico">🍃</span><h3 data-en="Leaf Image Check" data-ta="இலைப் பட முன்னோட்டம்">Leaf Image Check</h3><p data-en="Preview a plant image from your device." data-ta="உங்கள் சாதனத்திலிருந்து தாவரப் படத்தைப் பாருங்கள்.">Preview a plant image from your device.</p></div>
+    <div class="card" onclick="showPage('fertilizer')"><span class="ico">🌿</span><h3 data-en="Fertilizer Guide" data-ta="உர வழிகாட்டி">Fertilizer Guide</h3><p data-en="General crop nutrition guidance." data-ta="பயிர் ஊட்டச்சத்து பற்றிய பொதுவான வழிகாட்டுதல்.">General crop nutrition guidance.</p></div>
+  </div>
+</section>
+
+<section id="crop" class="page">
+  <h1 data-en="🌾 Crop & Vegetable Recommendation" data-ta="🌾 பயிர் மற்றும் காய்கறி பரிந்துரை">🌾 Crop & Vegetable Recommendation</h1>
+  <p data-en="Enter your district and farm conditions to see demo crop matches." data-ta="உங்கள் மாவட்டம் மற்றும் நிலத்தின் விவரங்களைத் தேர்ந்தெடுத்து பொருத்தமான பயிர்களுக்கான மாதிரிப் பரிந்துரையைப் பெறுங்கள்.">Enter your district and farm conditions to see demo crop matches.</p>
+  <div class="panel">
+    <div class="grid-form">
+      <div><label for="district" data-en="District / Location" data-ta="மாவட்டம் / இடம்">District / Location</label><select id="district"><option value="Kovilpatti / Thoothukudi" data-en="Kovilpatti / Thoothukudi" data-ta="கோவில்பட்டி / தூத்துக்குடி">Kovilpatti / Thoothukudi</option><option value="Tirunelveli" data-en="Tirunelveli" data-ta="திருநெல்வேலி">Tirunelveli</option><option value="Tenkasi" data-en="Tenkasi" data-ta="தென்காசி">Tenkasi</option><option value="Madurai" data-en="Madurai" data-ta="மதுரை">Madurai</option><option value="Dindigul" data-en="Dindigul" data-ta="திண்டுக்கல்">Dindigul</option><option value="Coimbatore" data-en="Coimbatore" data-ta="கோயம்புத்தூர்">Coimbatore</option><option value="Salem" data-en="Salem" data-ta="சேலம்">Salem</option><option value="Thanjavur" data-en="Thanjavur" data-ta="தஞ்சாவூர்">Thanjavur</option><option value="Other Tamil Nadu district" data-en="Other Tamil Nadu district" data-ta="தமிழ்நாட்டின் மற்ற மாவட்டம்">Other Tamil Nadu district</option></select></div>
+      <div><label for="soilType" data-en="Soil Type" data-ta="மண் வகை">Soil Type</label><select id="soilType"><option value="red" data-en="Red soil" data-ta="செம்மண்">Red soil</option><option value="black" data-en="Black soil" data-ta="கரிசல் மண்">Black soil</option><option value="loamy" data-en="Loamy / alluvial soil" data-ta="வண்டல் கலந்த மண்">Loamy / alluvial soil</option><option value="clay" data-en="Clay soil" data-ta="களிமண்">Clay soil</option><option value="sandy" data-en="Sandy soil" data-ta="மணற்பாங்கான மண்">Sandy soil</option></select></div>
+      <div><label for="season" data-en="Season" data-ta="பருவம்">Season</label><select id="season"><option value="rainy" data-en="Rainy / monsoon" data-ta="மழைக்காலம்">Rainy / monsoon</option><option value="summer" data-en="Summer" data-ta="கோடைக்காலம்">Summer</option><option value="cool" data-en="Cooler season" data-ta="குளிர்ச்சியான பருவம்">Cooler season</option></select></div>
+      <div><label for="waterLevel" data-en="Water Availability" data-ta="நீர் கிடைக்கும் அளவு">Water Availability</label><select id="waterLevel"><option value="low" data-en="Low" data-ta="குறைவு">Low</option><option value="medium" selected data-en="Medium" data-ta="மிதமானது">Medium</option><option value="high" data-en="High" data-ta="அதிகம்">High</option></select></div>
+      <div><label for="cropCategory" data-en="Crop Category" data-ta="பயிர் வகை">Crop Category</label><select id="cropCategory"><option value="vegetables" data-en="Vegetables" data-ta="காய்கறிகள்">Vegetables</option><option value="food" data-en="Food grains / cereals" data-ta="உணவுத் தானியங்கள்">Food grains / cereals</option><option value="pulses" data-en="Pulses" data-ta="பயறு வகைகள்">Pulses</option><option value="oilseeds" data-en="Oilseeds" data-ta="எண்ணெய் வித்துப் பயிர்கள்">Oilseeds</option><option value="fruits" data-en="Fruits" data-ta="பழங்கள்">Fruits</option></select></div>
+    </div>
+    <button class="action" onclick="recommendCrop()" data-en="Suggest Suitable Crops" data-ta="பொருத்தமான பயிர்களைப் பரிந்துரைக்கவும்">Suggest Suitable Crops</button>
+    <div id="cropResult" class="result" aria-live="polite">Your crop suggestions will appear here.</div>
+    <div id="cropCards" class="crop-list"></div>
+  </div>
+  <div class="note" data-en="Important: this is a rule-based student demo, not an official agronomy recommendation. Soil type alone is not enough. Before planting, verify the season, local rainfall, soil-test report, seed variety and advice from your local Agriculture Department / KVK. Fertilizer doses must be based on soil testing." data-ta="முக்கியம்: இது மாணவர் திட்டத்திற்கான விதி அடிப்படையிலான மாதிரி மட்டுமே; அதிகாரப்பூர்வ வேளாண் பரிந்துரை அல்ல. மண் வகை மட்டும் போதாது. பயிரிடுவதற்கு முன் பருவம், உள்ளூர் மழை, மண் பரிசோதனை, விதை ரகம் மற்றும் வேளாண் துறை / KVK ஆலோசனையை உறுதிப்படுத்தவும். உர அளவை மண் பரிசோதனை அடிப்படையிலேயே தீர்மானிக்க வேண்டும்.">Important: this is a rule-based student demo, not an official agronomy recommendation.</div>
+</section>
+<section id="soil" class="page">
+  <h1 data-en="🧪 Soil Analysis" data-ta="🧪 மண் பகுப்பாய்வு">🧪 Soil Analysis</h1>
+  <p data-en="Enter a soil pH value between 0 and 14." data-ta="0 முதல் 14 வரை மண்ணின் pH அளவை உள்ளிடவும்.">Enter a soil pH value between 0 and 14.</p>
+  <div class="panel">
+    <label for="ph" data-en="Soil pH" data-ta="மண்ணின் pH அளவு">Soil pH</label>
+    <input id="ph" type="number" min="0" max="14" step="0.1" placeholder="Example: 6.5">
+    <br><button class="action" onclick="checkSoil()" data-en="Check Soil" data-ta="மண்ணைப் பரிசோதிக்கவும்">Check Soil</button>
+    <div id="soilResult" class="result" aria-live="polite">Soil information will appear here.</div>
+  </div>
+  <div class="note" data-en="A pH reading alone cannot determine overall soil health. A proper soil test is recommended." data-ta="pH அளவை மட்டும் வைத்து மண்ணின் முழுமையான வளத்தைத் தீர்மானிக்க முடியாது. முறையான மண் பரிசோதனை அவசியம்.">A pH reading alone cannot determine overall soil health.</div>
+</section>
+
+<section id="water" class="page">
+  <h1 data-en="💧 Irrigation Guide" data-ta="💧 நீர்ப்பாசன வழிகாட்டி">💧 Irrigation Guide</h1>
+  <p data-en="Enter a simulated soil moisture value from 0 to 100." data-ta="0 முதல் 100 வரை மாதிரி மண் ஈரப்பத அளவை உள்ளிடவும்.">Enter a simulated soil moisture value from 0 to 100.</p>
+  <div class="panel">
+    <label for="moisture" data-en="Soil Moisture (%)" data-ta="மண் ஈரப்பதம் (%)">Soil Moisture (%)</label>
+    <input id="moisture" type="number" min="0" max="100" value="45">
+    <br><button class="action" onclick="checkWater()" data-en="Check Watering Guide" data-ta="நீர்ப்பாசன வழிகாட்டியைப் பார்க்க">Check Watering Guide</button>
+    <div id="waterResult" class="result" aria-live="polite">Watering guidance will appear here.</div>
+  </div>
+  <div class="note" data-en="This is a simulated value, not a sensor reading. Water needs depend on crop, soil and weather." data-ta="இது மாதிரி மதிப்பு மட்டுமே; சென்சார் அளவு அல்ல. நீரின் தேவை பயிர், மண் மற்றும் வானிலையைப் பொறுத்தது.">This is a simulated value, not a sensor reading.</div>
+</section>
+
+<section id="weather" class="page">
+  <h1 data-en="☀️ Weather Information" data-ta="☀️ வானிலைத் தகவல்">☀️ Weather Information</h1>
+  <div class="cards">
+    <div class="card"><span class="ico">🌤️</span><h3 data-en="Condition" data-ta="வானிலை நிலை">Condition</h3><p data-en="Partly sunny (sample)" data-ta="ஓரளவு வெயில் (மாதிரி)">Partly sunny (sample)</p></div>
+    <div class="card"><span class="ico">🌡️</span><h3 data-en="Temperature" data-ta="வெப்பநிலை">Temperature</h3><p><input id="weatherTemperature" type="number" min="-10" max="70" value="31" aria-label="Sample temperature in Celsius" style="max-width:105px;padding:6px 8px"> °C <span data-en="(sample value)" data-ta="(மாதிரி மதிப்பு)">(sample value)</span></p></div>
+    <div class="card"><span class="ico">💧</span><h3 data-en="Humidity" data-ta="ஈரப்பதம்">Humidity</h3><p>62% <span data-en="(sample)" data-ta="(மாதிரி)">(sample)</span></p></div>
+    <div class="card"><span class="ico">🌧️</span><h3 data-en="Rain Chance" data-ta="மழைக்கான வாய்ப்பு">Rain Chance</h3><p>20% <span data-en="(sample)" data-ta="(மாதிரி)">(sample)</span></p></div>
+  </div>
+  <div class="note" data-en="These are sample values, not a live forecast. Connect a weather API to show current local weather." data-ta="இவை மாதிரி மதிப்புகள் மட்டுமே; நேரடி முன்னறிவிப்பு அல்ல. தற்போதைய உள்ளூர் வானிலையைக் காட்ட Weather API இணைக்க வேண்டும்.">These are sample values, not a live forecast.</div>
+</section>
+
+<section id="leaf" class="page">
+  <h1 data-en="🍃 Leaf Image Preview" data-ta="🍃 இலைப் பட முன்னோட்டம்">🍃 Leaf Image Preview</h1>
+  <p data-en="Choose a plant image from your device." data-ta="உங்கள் சாதனத்திலிருந்து தாவரப் படத்தைத் தேர்ந்தெடுக்கவும்.">Choose a plant image from your device.</p>
+  <div class="panel">
+    <label for="leafFile" data-en="Choose image" data-ta="படத்தைத் தேர்ந்தெடுக்கவும்">Choose image</label>
+    <input type="file" id="leafFile" accept="image/*" onchange="previewLeaf(event)">
+    <img id="leafPreview" alt="Selected plant leaf preview" hidden>
+  </div>
+  <div class="note" data-en="This only previews the image. AI model integration is needed to detect plant disease." data-ta="இது படத்தை மட்டும் காட்டும். தாவர நோயைக் கண்டறிய AI model இணைக்க வேண்டும்.">This only previews the image.</div>
+</section>
+
+<section id="fertilizer" class="page">
+  <h1 data-en="🌿 Fertilizer Guide" data-ta="🌿 உர வழிகாட்டி">🌿 Fertilizer Guide</h1>
+  <p data-en="Choose a crop to see general nutrient-management guidance." data-ta="பொதுவான ஊட்டச்சத்து மேலாண்மை வழிகாட்டுதலைப் பார்க்க பயிரைத் தேர்ந்தெடுக்கவும்.">Choose a crop to see general nutrient-management guidance.</p>
+  <div class="panel">
+    <label for="fertCrop" data-en="Crop" data-ta="பயிர்">Crop</label>
+    <select id="fertCrop">
+      <option value="rice" data-en="Rice (Paddy)" data-ta="நெல்">Rice (Paddy)</option>
+      <option value="millet" data-en="Millets" data-ta="சிறுதானியங்கள்">Millets</option>
+      <option value="vegetables" data-en="Vegetables" data-ta="காய்கறிகள்">Vegetables</option>
+      <option value="pulses" data-en="Pulses" data-ta="பயறு வகைகள்">Pulses</option><option value="fruits" data-en="Fruits" data-ta="பழ வகைகள்">Fruits</option>
+    </select>
+    <button class="action" onclick="fertilizerGuide()" data-en="Show Guidance" data-ta="வழிகாட்டுதலைக் காட்டு">Show Guidance</button>
+    <div id="fertResult" class="result" aria-live="polite">Choose a crop and show guidance.</div>
+  </div>
+  <div class="note" data-en="This is general information, not a fertilizer dose. Use a soil test and local agricultural recommendations before applying fertilizer." data-ta="இது பொதுவான தகவல் மட்டுமே; உரத்தின் அளவு அல்ல. உரமிடுவதற்கு முன் மண் பரிசோதனை மற்றும் உள்ளூர் வேளாண் பரிந்துரைகளைப் பின்பற்றவும்.">This is general information, not a fertilizer dose.</div>
+</section>
+
+<section id="profile" class="page">
+  <div class="profile-hero">
+    <div class="profile-banner" aria-hidden="true"></div>
+    <div class="profile-head">
+      <div class="avatar-xl"><span id="profileAvatar">F</span></div>
+      <div class="profile-id">
+        <h1 id="pfShowName">Farmer</h1>
+        <p id="pfShowPlace" class="muted"></p>
+      </div>
+      <div class="profile-actions">
+        <button class="action" type="button" onclick="editProfile(true)" data-en="Edit profile" data-ta="சுயவிவரத்தைத் திருத்து">Edit profile</button>
+      </div>
+    </div>
+  </div>
+  <div id="profileView" class="profile-grid">
+    <div class="tile"><span class="t-ico">📱</span><div><small data-en="Mobile number" data-ta="மொபைல் எண்">Mobile number</small><b id="pvMobile">—</b></div></div>
+    <div class="tile"><span class="t-ico">✉️</span><div><small data-en="Email" data-ta="மின்னஞ்சல்">Email</small><b id="pvEmail">—</b></div></div>
+    <div class="tile"><span class="t-ico">📍</span><div><small data-en="District" data-ta="மாவட்டம்">District</small><b id="pvDistrict">—</b></div></div>
+    <div class="tile"><span class="t-ico">🏡</span><div><small data-en="Village / Town" data-ta="கிராமம் / நகரம்">Village / Town</small><b id="pvVillage">—</b></div></div>
+    <div class="tile"><span class="t-ico">🚜</span><div><small data-en="Farm land area" data-ta="நில அளவு">Farm land area</small><b id="pvLand">—</b></div></div>
+    <div class="tile"><span class="t-ico">🌱</span><div><small data-en="Soil type" data-ta="மண் வகை">Soil type</small><b id="pvSoil">—</b></div></div>
+  </div>
+  <form id="profileEdit" class="panel" hidden onsubmit="saveProfile(event)">
+    <label for="pfName" data-en="Full name" data-ta="முழுப் பெயர்">Full name</label>
+    <input id="pfName" required autocomplete="name">
+    <div class="grid-form">
+      <div><label for="pfDistrict" data-en="District" data-ta="மாவட்டம்">District</label>
+        <select id="pfDistrict"><option>Thoothukudi</option><option>Tirunelveli</option><option>Tenkasi</option><option>Madurai</option><option>Virudhunagar</option><option>Coimbatore</option><option>Other</option></select></div>
+      <div><label for="pfVillage" data-en="Village / Town" data-ta="கிராமம் / நகரம்">Village / Town</label><input id="pfVillage"></div>
+    </div>
+    <div class="grid-form">
+      <div><label for="pfLand" data-en="Farm land area" data-ta="நில அளவு">Farm land area</label><input id="pfLand" placeholder="e.g. 1 acre"></div>
+      <div><label for="pfSoil" data-en="Soil type" data-ta="மண் வகை">Soil type</label>
+        <select id="pfSoil"><option value="red" data-en="Red soil" data-ta="செம்மண்">Red soil</option><option value="black" data-en="Black soil" data-ta="கரிசல் மண்">Black soil</option><option value="loamy" data-en="Loamy soil" data-ta="வண்டல் மண்">Loamy soil</option><option value="clay" data-en="Clay soil" data-ta="களிமண்">Clay soil</option><option value="sandy" data-en="Sandy soil" data-ta="மணல் மண்">Sandy soil</option><option value="unknown" data-en="Not sure" data-ta="தெரியவில்லை">Not sure</option></select></div>
+    </div>
+    <div class="btn-row">
+      <button class="action" type="button" onclick="sendForm(this)" data-en="Save changes" data-ta="மாற்றங்களைச் சேமி">Save changes</button>
+      <button class="logout-btn" type="button" onclick="editProfile(false)" data-en="Cancel" data-ta="ரத்து செய்">Cancel</button>
+    </div>
+  </form>
+  <div class="logout-zone">
+    <button class="logout-btn big" type="button" onclick="logoutFarmer()" data-en="Logout" data-ta="வெளியேறு">Logout</button>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <h1 data-en="About Smart Farming Assistant" data-ta="Smart Farming Assistant பற்றி">About Smart Farming Assistant</h1>
+  <div class="panel">
+    <p data-en="A bilingual agriculture website designed to provide practical crop and farm guidance." data-ta="பயிர் மற்றும் விவசாய வழிகாட்டுதலை வழங்கும் இருமொழி விவசாய இணையதள மாதிரி.">A bilingual agriculture website designed to provide practical crop and farm guidance.</p>
+    <h2 data-en="Current Features" data-ta="தற்போதைய வசதிகள்">Current Features</h2>
+    <p data-en="✓ English and Tamil interface" data-ta="✓ ஆங்கிலம் மற்றும் தமிழ் இடைமுகம்">✓ English and Tamil interface</p>
+    <p data-en="✓ Sample crop recommendation" data-ta="✓ மாதிரி பயிர் பரிந்துரை">✓ Sample crop recommendation</p>
+    <p data-en="✓ Soil pH checker" data-ta="✓ மண் pH சரிபார்ப்பு">✓ Soil pH checker</p>
+    <p data-en="✓ Irrigation guidance demo" data-ta="✓ நீர்ப்பாசன வழிகாட்டி மாதிரி">✓ Irrigation guidance demo</p>
+    <p data-en="✓ Sample weather page" data-ta="✓ மாதிரி வானிலைப் பக்கம்">✓ Sample weather page</p>
+    <p data-en="✓ Leaf image preview" data-ta="✓ இலைப் பட முன்னோட்டம்">✓ Leaf image preview</p>
+    <p data-en="✓ General fertilizer guidance" data-ta="✓ பொதுவான உர வழிகாட்டுதல்">✓ General fertilizer guidance</p>
+    <h2 data-en="Future Enhancements" data-ta="எதிர்கால மேம்பாடுகள்">Future Enhancements</h2>
+    <p data-en="Python backend, database, validated machine-learning crop recommendation, live weather API and AI plant-disease classification." data-ta="Python backend, database, சரிபார்க்கப்பட்ட Machine Learning பயிர் பரிந்துரை, நேரடி வானிலை API மற்றும் AI தாவர நோய் வகைப்படுத்தல்.">Python backend, database, validated machine-learning crop recommendation, live weather API and AI plant-disease classification.</p>
+  </div>
+</section>
+
+<div class="grass" id="grass" aria-hidden="true"></div>
+<footer>
+  <span data-en="© 2026 Smart Farming Assistant | Smart Agriculture for Everyone" data-ta="© 2026 Smart Farming Assistant | Smart Agriculture for Everyone">© 2026 Smart Farming Assistant | Smart Agriculture for Everyone</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+const store=(function(){
+  try{const ls=window.localStorage;ls.setItem('__t','1');ls.removeItem('__t');return ls;}catch(e){}
+  try{const ss=window.sessionStorage;ss.setItem('__t','1');ss.removeItem('__t');return ss;}catch(e){}
+  const m={};
+  return {getItem:k=>(k in m?m[k]:null),setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};
+})();
+let lang = 'en';
+const USERS_KEY = 'smartFarmingDemoUsers';
+const SESSION_KEY = 'smartFarmingDemoSession';
+
+function getDemoUsers(){
+  try { return JSON.parse(store.getItem(USERS_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+function authMessage(message, type='success'){
+  const el=document.getElementById('authMessage');
+  el.textContent=message;
+  el.className='auth-message '+type;
+  try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
+  toast(message);
+}
+function showRegister(){
+  document.getElementById('loginFormWrap').hidden=true;
+  document.getElementById('registerFormWrap').hidden=false;
+  document.getElementById('authMessage').className='auth-message';
+}
+function showLogin(){
+  document.getElementById('registerFormWrap').hidden=true;
+  document.getElementById('loginFormWrap').hidden=false;
+  document.getElementById('authMessage').className='auth-message';
+}
+function registerFarmer(event){
+  event.preventDefault();
+  const user={
+    name:document.getElementById('farmerName').value.trim(),
+    mobile:document.getElementById('farmerMobile').value.trim(),
+    email:document.getElementById('farmerEmail').value.trim().toLowerCase(),
+    district:document.getElementById('farmerDistrict').value,
+    village:document.getElementById('farmerVillage').value.trim(),
+    land:document.getElementById('farmerLand').value.trim(),
+    soil:document.getElementById('farmerSoil').value,
+    password:document.getElementById('registerPassword').value
+  };
+  const users=getDemoUsers();
+  if(users.some(u=>u.mobile===user.mobile || (user.email && u.email===user.email))){
+    authMessage(lang==='ta'?'இந்த மொபைல் எண் அல்லது மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.':'This mobile number or email is already registered.','error');
+    return;
+  }
+  users.push(user);
+  try{
+    store.setItem(USERS_KEY,JSON.stringify(users));
+    store.setItem(SESSION_KEY,JSON.stringify({mobile:user.mobile}));
+    enterFarmerApp(user);
+  }catch(e){
+    authMessage(lang==='ta'?'இந்த உலாவியில் தகவலைச் சேமிக்க முடியவில்லை.':'Could not save account in this browser.','error');
+  }
+}
+function loginFarmer(event){
+  event.preventDefault();
+  const id=document.getElementById('loginId').value.trim().toLowerCase();
+  const password=document.getElementById('loginPassword').value;
+  const user=getDemoUsers().find(u=>u.mobile.toLowerCase()===id || (u.email && u.email.toLowerCase()===id));
+  if(!user || user.password!==password){
+    authMessage(lang==='ta'?'விவரங்கள் பொருந்தவில்லை. பதிவு செய்த மொபைல்/மின்னஞ்சல் மற்றும் கடவுச்சொல்லைச் சரிபார்க்கவும்.':'Details did not match. Check your registered mobile/email and password.','error');
+    return;
+  }
+  store.setItem(SESSION_KEY,JSON.stringify({mobile:user.mobile}));
+  enterFarmerApp(user);
+}
+function enterFarmerApp(user){
+  document.body.classList.add('logged-in');
+  document.getElementById('welcomeFarmerName').textContent=user.name || 'Farmer';
+  document.getElementById('headerFarmerName').textContent=user.name;
+  const summary=document.getElementById('farmerProfileSummary');
+  const soilLabels={red:'Red soil / செம்மண்',black:'Black soil / கரிசல் மண்',loamy:'Loamy soil / வண்டல் மண்',clay:'Clay soil / களிமண்',sandy:'Sandy soil / மணல் மண்',unknown:'Not sure / தெரியவில்லை'};
+  const values=[
+    '📍 '+[user.village,user.district].filter(Boolean).join(', '),
+    '🌱 '+(soilLabels[user.soil]||user.soil),
+    user.land?'🚜 '+user.land:''
+  ].filter(Boolean);
+  summary.innerHTML=values.map(v=>'<span class="profile-pill">'+escapeHTML(v)+'</span>').join('');
+  document.getElementById('district').value=(user.district==='Thoothukudi'?'Kovilpatti / Thoothukudi':(['Tirunelveli','Tenkasi','Madurai','Dindigul','Coimbatore','Salem','Thanjavur'].includes(user.district)?user.district:'Other Tamil Nadu district'));
+  if(['red','black','loamy','clay','sandy'].includes(user.soil)) document.getElementById('soilType').value=user.soil;
+  renderProfile(user);
+  document.getElementById('authScreen').style.display='none';
+  showPage('dashboard');
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function logoutFarmer(){
+  store.removeItem(SESSION_KEY);
+  document.body.classList.remove('logged-in');
+  document.getElementById('authScreen').style.display='';
+  document.getElementById('loginForm').reset();
+  document.getElementById('loginPassword').value='';
+  showLogin();
+}
+function restoreSession(){
+  try{
+    const session=JSON.parse(store.getItem(SESSION_KEY)||'null');
+    if(!session)return;
+    const user=getDemoUsers().find(u=>u.mobile===session.mobile);
+    if(user) enterFarmerApp(user);
+  }catch(e){}
+}
+
+const defaults = {
+  cropResult:{en:'Your crop suggestions will appear here.',ta:'பயிர் பரிந்துரைகள் இங்கே தோன்றும்.'},
+  soilResult:{en:'Soil information will appear here.',ta:'மண் பற்றிய தகவல் இங்கே தோன்றும்.'},
+  waterResult:{en:'Watering guidance will appear here.',ta:'நீர்ப்பாசன வழிகாட்டுதல் இங்கே தோன்றும்.'},
+  fertResult:{en:'Choose a crop and show guidance.',ta:'பயிரைத் தேர்ந்தெடுத்து வழிகாட்டுதலைப் பாருங்கள்.'}
+};
+function setLanguage(language){
+  lang = language;
+  document.documentElement.lang = language;
+  const mainLanguage=document.getElementById('language');
+  const authLanguage=document.getElementById('authLanguage');
+  if(mainLanguage) mainLanguage.value=language;
+  if(authLanguage) authLanguage.value=language;
+  document.querySelectorAll('[data-en][data-ta]').forEach(el=>{
+    if(el.id.endsWith('Result')) return;
+    el.textContent = el.getAttribute('data-' + language);
+  });
+  recommendCrop();
+  checkSoil();
+  checkWater();
+  fertilizerGuide();
+  if(currentFarmer) renderProfile(currentFarmer);
+  movePill();
+}
+function showPage(id,button){
+  const prevId=(document.querySelector('.page.active')||{}).id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  pageMotion(prevId,id);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  const navButton = button || document.querySelector('nav button[data-page="'+id+'"]');
+  if(navButton) navButton.classList.add('active');
+  movePill();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function recommendCrop(){
+  const soil=document.getElementById('soilType').value;
+  const season=document.getElementById('season').value;
+  const water=document.getElementById('waterLevel').value;
+  const category=document.getElementById('cropCategory').value;
+  const district=document.getElementById('district').value;
+  const crops=[
+    {id:'tomato',cat:'vegetables',en:'Tomato',ta:'தக்காளி',soil:['red','loamy','sandy'],season:['cool','summer'],water:['medium','high'],days:'70–110 days',daysTa:'70–110 நாட்கள்',tip:'Needs good drainage; avoid waterlogging.',tipTa:'நல்ல வடிகால் அவசியம்; நீர் தேங்குவதைத் தவிர்க்கவும்.',fert:'Use soil-test-based balanced nutrients; avoid excess nitrogen.',fertTa:'மண் பரிசோதனை அடிப்படையில் சமச்சீர் ஊட்டச்சத்து அளிக்கவும்; அதிக நைட்ரஜனைத் தவிர்க்கவும்.'},
+    {id:'brinjal',cat:'vegetables',en:'Brinjal (Eggplant)',ta:'கத்தரிக்காய்',soil:['red','black','loamy'],season:['rainy','cool','summer'],water:['medium','high'],days:'100–150 days',daysTa:'100–150 நாட்கள்',tip:'Keep moisture steady and monitor pests.',tipTa:'மண்ணில் சீரான ஈரப்பதத்தைப் பேணி பூச்சிகளைக் கண்காணிக்கவும்.',fert:'Base fertilizer decisions on soil test and crop stage.',fertTa:'மண் பரிசோதனை மற்றும் வளர்ச்சி நிலைப்படி உரமிடவும்.'},
+    {id:'okra',cat:'vegetables',en:'Okra (Ladies Finger)',ta:'வெண்டைக்காய்',soil:['red','loamy','sandy'],season:['summer','rainy'],water:['low','medium','high'],days:'45–60 days to first harvest',daysTa:'முதல் அறுவடைக்கு 45–60 நாட்கள்',tip:'Needs sunlight and well-drained soil.',tipTa:'நல்ல சூரிய ஒளியும் வடிகால் வசதியும் தேவை.',fert:'Use compost and soil-test-guided nutrients.',fertTa:'மக்கிய உரம் மற்றும் மண் பரிசோதனை வழிகாட்டும் ஊட்டச்சத்துகளைப் பயன்படுத்தவும்.'},
+    {id:'chilli',cat:'vegetables',en:'Chilli',ta:'மிளகாய்',soil:['red','black','loamy'],season:['rainy','cool'],water:['medium','high'],days:'120–180 days',daysTa:'120–180 நாட்கள்',tip:'Avoid waterlogging; local variety and season matter.',tipTa:'நீர் தேங்குவதைத் தவிர்க்கவும்; உள்ளூர் ரகம் மற்றும் பருவம் முக்கியம்.',fert:'Nutrient plan should follow soil test and local crop guidance.',fertTa:'மண் பரிசோதனை மற்றும் உள்ளூர் பயிர் ஆலோசனைப்படி ஊட்டச்சத்து திட்டமிடவும்.'},
+    {id:'cucumber',cat:'vegetables',en:'Cucumber',ta:'வெள்ளரிக்காய்',soil:['red','loamy','sandy'],season:['summer','rainy'],water:['medium','high'],days:'50–70 days',daysTa:'50–70 நாட்கள்',tip:'Needs regular moisture and good drainage.',tipTa:'சீரான ஈரப்பதமும் நல்ல வடிகாலும் தேவை.',fert:'Add well-decomposed compost; confirm fertilizer needs with a soil test.',fertTa:'நன்கு மக்கிய உரம் சேர்க்கவும்; மண் பரிசோதனையால் உரத் தேவையை உறுதிப்படுத்தவும்.'},
+    {id:'rice',cat:'food',en:'Paddy (Rice)',ta:'நெல்',soil:['clay','loamy'],season:['rainy','cool'],water:['high'],days:'Varies by variety, often 110–150 days',daysTa:'ரகத்தைப் பொறுத்து பொதுவாக 110–150 நாட்கள்',tip:'Needs reliable water supply and suitable field levelling.',tipTa:'நம்பகமான நீர் வசதியும் சமமான வயலும் தேவை.',fert:'Follow the local paddy package of practices and soil-test results.',fertTa:'உள்ளூர் நெல் சாகுபடி வழிகாட்டி மற்றும் மண் பரிசோதனை முடிவுகளைப் பின்பற்றவும்.'},
+    {id:'millet',cat:'food',en:'Millets (e.g., pearl millet)',ta:'சிறுதானியங்கள் (எ.கா., கம்பு)',soil:['red','sandy','black'],season:['rainy','summer'],water:['low','medium'],days:'Varies by millet variety, often 75–110 days',daysTa:'சிறுதானிய ரகத்தைப் பொறுத்து பொதுவாக 75–110 நாட்கள்',tip:'Often suitable for lower-water conditions, depending on variety and rainfall.',tipTa:'ரகம் மற்றும் மழையைப் பொறுத்து குறைந்த நீர் சூழலுக்கு ஏற்றதாக இருக்கலாம்.',fert:'Use locally recommended nutrient management.',fertTa:'உள்ளூர் பரிந்துரைக்கப்பட்ட ஊட்டச்சத்து மேலாண்மையைப் பின்பற்றவும்.'},
+    {id:'maize',cat:'food',en:'Maize',ta:'மக்காச்சோளம்',soil:['red','loamy','black'],season:['rainy','cool'],water:['medium','high'],days:'90–120 days',daysTa:'90–120 நாட்கள்',tip:'Needs good drainage and moisture during key growth stages.',tipTa:'நல்ல வடிகாலும் முக்கிய வளர்ச்சி நிலைகளில் ஈரப்பதமும் தேவை.',fert:'Fertilizer schedule depends on soil test and variety.',fertTa:'மண் பரிசோதனை மற்றும் ரகத்தைப் பொறுத்து உர அட்டவணை மாறும்.'},
+    {id:'blackgram',cat:'pulses',en:'Black gram',ta:'உளுந்து',soil:['red','black','loamy'],season:['rainy','cool'],water:['low','medium'],days:'65–90 days',daysTa:'65–90 நாட்கள்',tip:'Avoid waterlogging; suitable season is important.',tipTa:'நீர் தேங்குவதைத் தவிர்க்கவும்; சரியான பருவம் முக்கியம்.',fert:'Use seed and nutrient advice from local agricultural officers.',fertTa:'உள்ளூர் வேளாண் அலுவலர்களின் விதை மற்றும் ஊட்டச்சத்து ஆலோசனையைப் பின்பற்றவும்.'},
+    {id:'greengram',cat:'pulses',en:'Green gram',ta:'பாசிப்பயறு',soil:['red','sandy','loamy'],season:['summer','rainy'],water:['low','medium'],days:'60–75 days',daysTa:'60–75 நாட்கள்',tip:'Avoid excess irrigation and waterlogged soil.',tipTa:'அதிக நீர்ப்பாசனத்தையும் நீர் தேங்குவதையும் தவிர்க்கவும்.',fert:'Follow soil-test-based and local pulse-crop guidance.',fertTa:'மண் பரிசோதனை மற்றும் உள்ளூர் பயறு சாகுபடி ஆலோசனையைப் பின்பற்றவும்.'},
+    {id:'groundnut',cat:'oilseeds',en:'Groundnut',ta:'நிலக்கடலை',soil:['red','sandy','loamy'],season:['rainy','summer'],water:['low','medium'],days:'100–130 days',daysTa:'100–130 நாட்கள்',tip:'Loose, well-drained soil is helpful; avoid waterlogging.',tipTa:'தளர்வான நல்ல வடிகால் மண் உதவும்; நீர் தேங்குவதைத் தவிர்க்கவும்.',fert:'Use soil-test-based nutrients; local calcium and other nutrient advice may vary.',fertTa:'மண் பரிசோதனை அடிப்படையில் ஊட்டச்சத்து அளிக்கவும்; கால்சியம் உள்ளிட்ட தேவைகள் உள்ளூரைப் பொறுத்து மாறும்.'},
+    {id:'sesame',cat:'oilseeds',en:'Sesame',ta:'எள்',soil:['red','sandy','loamy'],season:['summer','rainy'],water:['low','medium'],days:'80–100 days',daysTa:'80–100 நாட்கள்',tip:'Sensitive to waterlogging; choose a locally suitable variety.',tipTa:'நீர் தேங்குவதைத் தாங்காது; உள்ளூருக்கு ஏற்ற ரகத்தைத் தேர்ந்தெடுக்கவும்.',fert:'Confirm nutrient requirements with a soil test and local guidance.',fertTa:'மண் பரிசோதனை மற்றும் உள்ளூர் ஆலோசனையால் ஊட்டச்சத்து தேவையை உறுதிப்படுத்தவும்.'},
+    {id:'banana',cat:'fruits',en:'Banana',ta:'வாழை',soil:['loamy','clay'],season:['rainy','summer'],water:['medium','high'],days:'Varies by variety, often 11–15 months',daysTa:'ரகத்தைப் பொறுத்து பொதுவாக 11–15 மாதங்கள்',tip:'Needs steady moisture, good drainage and wind protection.',tipTa:'சீரான ஈரப்பதம், நல்ல வடிகால் மற்றும் காற்றிலிருந்து பாதுகாப்பு தேவை.',fert:'Use soil-test-based nutrient planning and local horticulture guidance.',fertTa:'மண் பரிசோதனை மற்றும் உள்ளூர் தோட்டக்கலை ஆலோசனைப்படி ஊட்டச்சத்து திட்டமிடவும்.'},
+    {id:'mango',cat:'fruits',en:'Mango',ta:'மா',soil:['red','loamy','sandy'],season:['rainy','cool'],water:['low','medium'],days:'Several years for a new tree to fruit; varies by variety',daysTa:'புதிய மரம் காய்க்க பல ஆண்டுகள் ஆகலாம்; ரகத்தைப் பொறுத்தது',tip:'Choose a locally suitable variety and avoid waterlogging.',tipTa:'உள்ளூருக்கு ஏற்ற ரகத்தைத் தேர்ந்தெடுத்து நீர் தேங்குவதைத் தவிர்க்கவும்.',fert:'Apply compost and nutrients based on tree age, soil test and local advice.',fertTa:'மரத்தின் வயது, மண் பரிசோதனை மற்றும் உள்ளூர் ஆலோசனைப்படி மக்கிய உரம் மற்றும் ஊட்டச்சத்துகளை அளிக்கவும்.'},
+    {id:'papaya',cat:'fruits',en:'Papaya',ta:'பப்பாளி',soil:['red','loamy','sandy'],season:['summer','rainy'],water:['medium','high'],days:'Often 7–10 months to first fruit',daysTa:'முதல் பழத்திற்கு பொதுவாக 7–10 மாதங்கள்',tip:'Needs warm conditions and well-drained soil.',tipTa:'வெப்பமான சூழலும் நல்ல வடிகால் மண்ணும் தேவை.',fert:'Use balanced, soil-test-guided nutrition; avoid excess application.',fertTa:'மண் பரிசோதனை வழிகாட்டும் சமச்சீர் ஊட்டச்சத்தைப் பயன்படுத்தவும்; அதிகமாக இட வேண்டாம்.'},
+    {id:'guava',cat:'fruits',en:'Guava',ta:'கொய்யா',soil:['red','loamy','sandy'],season:['rainy','summer'],water:['low','medium'],days:'Varies by variety and planting material',daysTa:'ரகம் மற்றும் நடவுப் பொருளைப் பொறுத்து மாறும்',tip:'Establish good drainage and water young plants during dry periods.',tipTa:'நல்ல வடிகாலை உறுதி செய்து வறண்ட காலத்தில் இளம் செடிகளுக்கு நீர் அளிக்கவும்.',fert:'Base fertilizer on plant age, soil test and local horticulture advice.',fertTa:'செடியின் வயது, மண் பரிசோதனை மற்றும் உள்ளூர் தோட்டக்கலை ஆலோசனைப்படி உரமிடவும்.'},
+    {id:'watermelon',cat:'fruits',en:'Watermelon',ta:'தர்பூசணி',soil:['sandy','loamy'],season:['summer'],water:['medium','high'],days:'Often 70–100 days',daysTa:'பொதுவாக 70–100 நாட்கள்',tip:'Needs warm weather, space and well-drained soil.',tipTa:'வெப்பமான காலநிலை, போதிய இடம் மற்றும் நல்ல வடிகால் மண் தேவை.',fert:'Use soil-test-guided nutrients and avoid excess nitrogen.',fertTa:'மண் பரிசோதனை வழிகாட்டும் ஊட்டச்சத்தைப் பயன்படுத்தி அதிக நைட்ரஜனைத் தவிர்க்கவும்.'}
+  ];
+  const matching=crops.filter(c=>c.cat===category).map(c=>({...c,score:(c.soil.includes(soil)?2:0)+(c.season.includes(season)?2:0)+(c.water.includes(water)?2:0)})).sort((a,b)=>b.score-a.score).slice(0,3);
+  const title=lang==='ta'?'உங்கள் தேர்வு':'Your selection';
+  const catNames={vegetables:{en:'Vegetables',ta:'காய்கறிகள்'},food:{en:'Food grains',ta:'உணவுத் தானியங்கள்'},pulses:{en:'Pulses',ta:'பயறு வகைகள்'},oilseeds:{en:'Oilseeds',ta:'எண்ணெய் வித்துப் பயிர்கள்'},fruits:{en:'Fruits',ta:'பழங்கள்'}};
+  document.getElementById('cropResult').textContent=lang==='ta'
+    ? title+': '+district+' | '+soilName(soil,true)+' | '+seasonName(season,true)+' | நீர்: '+waterName(water,true)+' | வகை: '+catNames[category].ta+'. கீழே உள்ளவை பொருத்த அம்சங்களை வைத்து வரிசைப்படுத்தப்பட்ட மாதிரிப் பரிந்துரைகள்.'
+    : title+': '+district+' | '+soilName(soil,false)+' | '+seasonName(season,false)+' | Water: '+waterName(water,false)+' | Category: '+catNames[category].en+'. The suggestions below are demo matches ranked by selected conditions.';
+  document.getElementById('cropCards').innerHTML=matching.map((c,i)=>`<article class="crop-card"><span class="badge">${lang==='ta'?'பரிந்துரை':'Suggestion'} ${i+1}</span><h3>${lang==='ta'?c.ta:c.en}</h3><p><b>${lang==='ta'?'பொருத்தம்':'Match'}:</b> ${c.score>=6?(lang==='ta'?'தேர்வுகளுடன் நல்ல பொருத்தம்':'Good match for selected inputs'):c.score>=4?(lang==='ta'?'சில நிபந்தனைகளுடன் பொருந்தலாம்':'May fit with some conditions'):(lang==='ta'?'உள்ளூர் ஆலோசனையுடன் சரிபார்க்கவும்':'Verify with local advice')}</p><p>⏳ <b>${lang==='ta'?'காலம்':'Duration'}:</b> ${lang==='ta'?c.daysTa:c.days}</p><p>🌱 <b>${lang==='ta'?'வளர்ப்பு குறிப்பு':'Growing tip'}:</b> ${lang==='ta'?c.tipTa:c.tip}</p><p>🌿 <b>${lang==='ta'?'உர வழிகாட்டல்':'Fertilizer guidance'}:</b> ${lang==='ta'?c.fertTa:c.fert}</p></article>`).join('');
+}
+function soilName(v,ta){const d={red:['Red soil','செம்மண்'],black:['Black soil','கரிசல் மண்'],loamy:['Loamy / alluvial soil','வண்டல் கலந்த மண்'],clay:['Clay soil','களிமண்'],sandy:['Sandy soil','மணற்பாங்கான மண்']};return d[v][ta?1:0];}
+function seasonName(v,ta){const d={rainy:['Rainy / monsoon','மழைக்காலம்'],summer:['Summer','கோடைக்காலம்'],cool:['Cooler season','குளிர்ச்சியான பருவம்']};return d[v][ta?1:0];}
+function waterName(v,ta){const d={low:['Low','குறைவு'],medium:['Medium','மிதமானது'],high:['High','அதிகம்']};return d[v][ta?1:0];}
+function checkSoil(){
+  const field=document.getElementById('ph'),out=document.getElementById('soilResult');
+  if(field.value.trim()===''){out.textContent=defaults.soilResult[lang];return;}
+  const ph=Number(field.value);
+  if(!Number.isFinite(ph)||ph<0||ph>14) out.textContent=lang==='ta'?'0 முதல் 14 வரையிலான சரியான pH அளவை உள்ளிடவும்.':'Enter a valid pH value between 0 and 14.';
+  else if(ph<6) out.textContent=lang==='ta'?'மண் அமிலத்தன்மை கொண்டதாக இருக்கலாம். மண் பரிசோதனை செய்யவும்.':'Soil is acidic. Consider a soil test.';
+  else if(ph<=7.5) out.textContent=lang==='ta'?'மண் கிட்டத்தட்ட நடுநிலை pH வரம்பில் உள்ளது. பல பயிர்கள் வளரக்கூடும்.':'Soil is near neutral. Many crops may grow in this range.';
+  else out.textContent=lang==='ta'?'மண் காரத்தன்மை கொண்டதாக இருக்கலாம். மண் பரிசோதனை செய்யவும்.':'Soil is alkaline. Consider a soil test.';
+}
+function checkWater(){
+  const field=document.getElementById('moisture'),out=document.getElementById('waterResult');
+  if(field.value.trim()===''){out.textContent=lang==='ta'?'0 முதல் 100 வரையிலான ஈரப்பத அளவை உள்ளிடவும்.':'Enter moisture from 0 to 100.';return;}
+  const n=Number(field.value);
+  if(!Number.isFinite(n)||n<0||n>100) out.textContent=lang==='ta'?'0 முதல் 100 வரையிலான ஈரப்பத அளவை உள்ளிடவும்.':'Enter moisture from 0 to 100.';
+  else if(n<30) out.textContent=lang==='ta'?'மாதிரி அளவு குறைந்த ஈரப்பதத்தைக் காட்டுகிறது. நீர் பாய்ச்சுவதற்கு முன் மண் நிலையைச் சரிபார்க்கவும்.':'Sample reading is dry. Check actual soil conditions before watering.';
+  else if(n<70) out.textContent=lang==='ta'?'மாதிரி அளவு மிதமான ஈரப்பதத்தைக் காட்டுகிறது. பயிர் மற்றும் மண் நிலையை கண்காணிக்கவும்.':'Sample reading is moderate. Monitor crop and soil conditions.';
+  else out.textContent=lang==='ta'?'மாதிரி அளவு அதிக ஈரப்பதத்தைக் காட்டுகிறது. வடிகால் நிலையைச் சரிபார்க்கவும்.':'Sample reading is wet. Check drainage before adding water.';
+}
+function fertilizerGuide(){
+  const crop=document.getElementById('fertCrop').value;
+  const text={
+    rice:{en:'Rice: use soil-test-based nutrient planning and follow local agricultural recommendations at the correct crop stage.',ta:'நெல்: மண் பரிசோதனை அடிப்படையில் ஊட்டச்சத்து திட்டமிடவும். பயிரின் வளர்ச்சி நிலைக்கு ஏற்ப உள்ளூர் வேளாண் பரிந்துரைகளைப் பின்பற்றவும்.'},
+    millet:{en:'Millets: maintain soil health and use nutrient recommendations suited to the local soil and crop variety.',ta:'சிறுதானியங்கள்: மண் வளத்தைப் பேணவும். உள்ளூர் மண் மற்றும் பயிர் ரகத்திற்கு ஏற்ற ஊட்டச்சத்து பரிந்துரைகளைப் பின்பற்றவும்.'},
+    vegetables:{en:'Vegetables: nutrient needs vary by crop and growth stage. Use soil-test results and local guidance.',ta:'காய்கறிகள்: பயிர் மற்றும் வளர்ச்சி நிலையைப் பொறுத்து ஊட்டச்சத்து தேவை மாறும். மண் பரிசோதனை மற்றும் உள்ளூர் ஆலோசனையைப் பின்பற்றவும்.'},
+    pulses:{en:'Pulses: select nutrient management based on crop variety, soil test and local agricultural guidance.',ta:'பயறு வகைகள்: பயிர் ரகம், மண் பரிசோதனை மற்றும் உள்ளூர் வேளாண் ஆலோசனை அடிப்படையில் ஊட்டச்சத்து மேலாண்மையைத் தேர்ந்தெடுக்கவும்.'},
+    fruits:{en:'Fruits (banana, mango, papaya, guava, watermelon and others): nutrient needs vary by fruit type, plant age and growth stage. Add well-decomposed compost where suitable, and decide fertilizer type and amount using a soil test and local horticulture guidance.',ta:'பழ வகைகள் (வாழை, மா, பப்பாளி, கொய்யா, தர்பூசணி உள்ளிட்டவை): பழ வகை, செடியின் வயது மற்றும் வளர்ச்சி நிலையைப் பொறுத்து ஊட்டச்சத்து தேவை மாறும். பொருத்தமான இடங்களில் நன்கு மக்கிய உரம் சேர்த்து, உரத்தின் வகை மற்றும் அளவை மண் பரிசோதனை மற்றும் உள்ளூர் தோட்டக்கலை ஆலோசனைப்படி தீர்மானிக்கவும்.'}
+  };
+  document.getElementById('fertResult').textContent=text[crop][lang];
+}
+let leafURL=null;
+function previewLeaf(event){
+  const file=event.target.files[0],img=document.getElementById('leafPreview');
+  if(!file)return;
+  if(!file.type.startsWith('image/')){
+    alert(lang==='ta'?'தயவுசெய்து படக் கோப்பைத் தேர்ந்தெடுக்கவும்.':'Please choose an image file.');
+    event.target.value='';return;
+  }
+  if(leafURL)URL.revokeObjectURL(leafURL);
+  leafURL=URL.createObjectURL(file);img.src=leafURL;img.hidden=false;
+}
+
+/* ---------- Redesign additions: profile, nav pill, effects ---------- */
+let currentFarmer=null;
+const PF_SOIL={red:['Red soil','செம்மண்'],black:['Black soil','கரிசல் மண்'],loamy:['Loamy soil','வண்டல் மண்'],clay:['Clay soil','களிமண்'],sandy:['Sandy soil','மணல் மண்'],unknown:['Not sure','தெரியவில்லை']};
+function togglePw(btn){
+  const input=btn.parentElement.querySelector('input');
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  btn.classList.toggle('on',show);
+  btn.setAttribute('aria-label',show?'Hide password':'Show password');
+}
+function movePill(){
+  const nav=document.querySelector('header nav');
+  if(!nav)return;
+  const pill=nav.querySelector('.nav-pill'),b=nav.querySelector('button.active');
+  if(!pill)return;
+  if(!b){pill.style.opacity='0';return;}
+  if(!b.offsetWidth)return;
+  pill.style.opacity='1';
+  pill.style.width=b.offsetWidth+'px';
+  pill.style.transform='translateX('+b.offsetLeft+'px)';
+  nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
+}
+function farmerInitials(name){
+  const parts=String(name||'F').trim().split(/\s+/).filter(Boolean);
+  const first=Array.from(parts[0]||'F')[0];
+  const last=parts.length>1?Array.from(parts[parts.length-1])[0]:'';
+  return (first+last).toUpperCase();
+}
+function notAdded(v){return v&&String(v).trim()?v:(lang==='ta'?'சேர்க்கப்படவில்லை':'Not added');}
+function renderProfile(user){
+  currentFarmer=user;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const ini=farmerInitials(user.name);
+  set('headerAvatar',ini);set('profileAvatar',ini);
+  set('pfShowName',user.name||'Farmer');
+  set('pfShowPlace',[user.village,user.district].filter(Boolean).join(', '));
+  set('pvMobile',notAdded(user.mobile));set('pvEmail',notAdded(user.email));
+  set('pvDistrict',notAdded(user.district));set('pvVillage',notAdded(user.village));set('pvLand',notAdded(user.land));
+  set('pvSoil',(PF_SOIL[user.soil]||PF_SOIL.unknown)[lang==='ta'?1:0]);
+}
+function editProfile(on){
+  document.getElementById('profileView').hidden=on;
+  document.getElementById('profileEdit').hidden=!on;
+  if(on&&currentFarmer){
+    document.getElementById('pfName').value=currentFarmer.name||'';
+    document.getElementById('pfVillage').value=currentFarmer.village||'';
+    document.getElementById('pfLand').value=currentFarmer.land||'';
+    const d=document.getElementById('pfDistrict');
+    d.value=[...d.options].some(o=>o.value===currentFarmer.district)?currentFarmer.district:'Other';
+    document.getElementById('pfSoil').value=PF_SOIL[currentFarmer.soil]?currentFarmer.soil:'unknown';
+    document.getElementById('pfName').focus();
+  }
+}
+function saveProfile(event){
+  event.preventDefault();
+  if(!currentFarmer)return;
+  const users=getDemoUsers();
+  const i=users.findIndex(u=>u.mobile===currentFarmer.mobile);
+  if(i<0)return;
+  users[i]=Object.assign({},users[i],{
+    name:document.getElementById('pfName').value.trim(),
+    district:document.getElementById('pfDistrict').value,
+    village:document.getElementById('pfVillage').value.trim(),
+    land:document.getElementById('pfLand').value.trim(),
+    soil:document.getElementById('pfSoil').value
+  });
+  try{localStorage.setItem(USERS_KEY,JSON.stringify(users));}
+  catch(e){toast(lang==='ta'?'மாற்றங்களைச் சேமிக்க முடியவில்லை.':'Could not save changes.');return;}
+  enterFarmerApp(users[i]);
+  editProfile(false);
+  showPage('profile');
+  toast(lang==='ta'?'சுயவிவரம் புதுப்பிக்கப்பட்டது.':'Profile updated.');
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* Forms work even where the browser/preview blocks real form submission */
+function sendForm(btn){
+  const f=btn.closest('form');
+  if(!f)return;
+  if(!f.reportValidity())return;
+  f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const t=e.target;
+  if(!t.matches||!t.matches('form input'))return;
+  e.preventDefault();
+  const b=t.form&&t.form.querySelector('button[onclick^="sendForm"]');
+  if(b)b.click();
+});
+
+/* App-style motion: direction-aware page slides, profile opens as a sheet, header hides on scroll */
+const PAGE_ORDER=['dashboard','home','crop','soil','water','weather','leaf','fertilizer','about','profile'];
+function pageMotion(prev,next){
+  const el=document.getElementById(next);
+  if(!el)return;
+  el.classList.remove('slide-fwd','slide-back','slide-up');
+  const chip=document.querySelector('.profile-chip');
+  if(chip)chip.classList.toggle('active',next==='profile');
+  if(!prev||prev===next)return;
+  const dir=next==='profile'?'up':(PAGE_ORDER.indexOf(next)>PAGE_ORDER.indexOf(prev)?'fwd':'back');
+  void el.offsetWidth;
+  el.classList.add('slide-'+dir);
+}
+(function(){
+  let last=window.scrollY||0;
+  window.addEventListener('scroll',()=>{
+    const h=document.querySelector('header'),y=window.scrollY||0;
+    if(!h)return;
+    if(y>140&&y-last>8)h.classList.add('hide');
+    else if(y<140||last-y>8)h.classList.remove('hide');
+    last=y;
+  },{passive:true});
+})();
+/* ripple on buttons / cards */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button.action,.logout-btn,.card');
+  if(!b)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+  s.className='ripple';
+  s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),700);
+});
+/* result boxes pop when their text changes */
+const popObserver=new MutationObserver(list=>list.forEach(m=>{
+  const n=m.target.nodeType===1?m.target:m.target.parentElement;
+  const el=n&&n.closest('.result');
+  if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+}));
+document.querySelectorAll('.result').forEach(el=>popObserver.observe(el,{childList:true,characterData:true,subtree:true}));
+/* swaying grass above the footer */
+(function(){
+  const g=document.getElementById('grass');if(!g)return;
+  const shades=['#7fcb5a','#9bdc6a','#5fae62','#b7e686','#3f9355'];let out='';
+  for(let i=0;i<120;i++){
+    out+='<i style="--h:'+(12+Math.random()*32).toFixed(0)+'px;--d:-'+(Math.random()*3).toFixed(2)+'s;--s:'+(2.4+Math.random()*2).toFixed(2)+'s;--c:'+shades[i%shades.length]+'"></i>';
+  }
+  g.innerHTML=out;
+})();
+window.addEventListener('resize',movePill);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+
+/* Theme preference is shared by login and the full dashboard. */
+const THEME_KEY='smartFarmingTheme';
+function applyTheme(theme){
+  const dark=theme==='dark';
+  document.body.classList.toggle('theme-dark',dark);
+  document.querySelectorAll('#themeToggleAuth,#themeToggleHeader').forEach(btn=>{
+    if(!btn)return;
+    const icon=btn.querySelector('.theme-icon'),label=btn.querySelector('.theme-label');
+    if(icon)icon.textContent=dark?'☀️':'🌙';
+    if(label)label.textContent=dark?(btn.id==='themeToggleHeader'?'Light':'Light mode'):(btn.id==='themeToggleHeader'?'Dark':'Dark mode');
+    btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+    btn.title=dark?'Switch to light theme':'Switch to dark theme';
+  });
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=dark?'#101a16':'#0e3326';
+}
+function toggleTheme(){
+  const next=document.body.classList.contains('theme-dark')?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem(THEME_KEY,next)}catch(e){}
+}
+(function initTheme(){
+  let saved='light';
+  try{saved=localStorage.getItem(THEME_KEY)||'light'}catch(e){}
+  applyTheme(saved);
+})();
+setLanguage('en');
+restoreSession();
+// First visit: show account creation. After an account exists, show the login form.
+try {
+  const savedUsers = JSON.parse(store.getItem(USERS_KEY) || '[]');
+  if (!store.getItem(SESSION_KEY) && savedUsers.length === 0) {
+    showRegister();
+  } else if (!store.getItem(SESSION_KEY)) {
+    showLogin();
+  }
+} catch (e) {
+  showRegister();
+}
+
+
+/* Smart notifications: automatically read existing Irrigation + Weather values. */
+const NOTIFICATION_KEY='smartFarmingNotificationsV1';
+let notificationItems=[];
+let activeSmartAlertState={lowMoisture:false,highTemperature:false};
+function loadNotifications(){try{notificationItems=JSON.parse(localStorage.getItem(NOTIFICATION_KEY)||'[]');if(!Array.isArray(notificationItems))notificationItems=[];}catch(e){notificationItems=[];}renderNotifications();}
+function saveNotifications(){try{localStorage.setItem(NOTIFICATION_KEY,JSON.stringify(notificationItems.slice(0,80)));}catch(e){}renderNotifications();}
+function addSmartNotification(type,icon,titleEn,messageEn,titleTa,messageTa){
+  notificationItems.unshift({id:Date.now()+'-'+Math.random().toString(16).slice(2),type,icon,titleEn,messageEn,titleTa,messageTa,read:false,time:Date.now()});
+  saveNotifications();
+  return true;
+}
+function renderNotifications(){
+  const list=document.getElementById('notificationList'),badge=document.getElementById('notificationCount');if(!list||!badge)return;
+  const unread=notificationItems.filter(n=>!n.read).length;badge.textContent=unread>99?'99+':String(unread);badge.classList.toggle('visible',unread>0);
+  if(!notificationItems.length){list.innerHTML='<div class="notification-empty">'+(lang==='ta'?'இப்போது அறிவிப்புகள் இல்லை.':'No notifications yet.')+'</div>';return;}
+  list.innerHTML=notificationItems.map(n=>{const title=lang==='ta'?(n.titleTa||n.titleEn):(n.titleEn||n.titleTa);const msg=lang==='ta'?(n.messageTa||n.messageEn):(n.messageEn||n.messageTa);const time=new Date(n.time).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{dateStyle:'short',timeStyle:'short'});return '<article class="notification-item '+(n.read?'':'unread')+'"><div class="n-icon">'+n.icon+'</div><div><strong>'+escapeNotificationText(title)+'</strong><p>'+escapeNotificationText(msg)+'</p><small>'+time+(n.read?' · '+(lang==='ta'?'படிக்கப்பட்டது':'Read'):' · '+(lang==='ta'?'புதியது':'New'))+'</small></div></article>';}).join('');
+}
+function escapeNotificationText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notificationFeedback(message){const box=document.getElementById('notificationFeedback');if(!box)return;box.textContent=message;box.classList.add('show');}
+function clearNotificationFeedback(){const box=document.getElementById('notificationFeedback');if(box){box.textContent='';box.classList.remove('show');}}
+function toggleNotifications(force){const panel=document.getElementById('notificationPanel'),bell=document.getElementById('notificationBell');if(!panel)return;const wasOpen=panel.classList.contains('open');const open=typeof force==='boolean'?force:!wasOpen;panel.classList.toggle('open',open);if(bell)bell.setAttribute('aria-expanded',String(open));if(open){if(!wasOpen)clearNotificationFeedback();syncNotificationReadings();renderNotifications();}else{clearNotificationFeedback();}}
+function syncNotificationReadings(){
+  const moistureField=document.getElementById('moisture');
+  const tempField=document.getElementById('weatherTemperature');
+  const moisture=moistureField&&moistureField.value.trim()!==''?Number(moistureField.value):NaN;
+  const temp=tempField&&tempField.value.trim()!==''?Number(tempField.value):NaN;
+  const moistureOut=document.getElementById('notificationMoistureValue');
+  const tempOut=document.getElementById('notificationTemperatureValue');
+  if(moistureOut)moistureOut.textContent=Number.isFinite(moisture)?moisture+'%':'—';
+  if(tempOut)tempOut.textContent=Number.isFinite(temp)?temp+'°C':'—';
+  return {moisture,temp};
+}
+function checkSmartAlerts(silent){
+  const readings=syncNotificationReadings(),moisture=readings.moisture,temp=readings.temp;
+  if(!Number.isFinite(moisture)||moisture<0||moisture>100||!Number.isFinite(temp)||temp< -10||temp>70){if(!silent)notificationFeedback(lang==='ta'?'Irrigation மற்றும் Weather பக்கங்களில் சரியான மதிப்புகளை உள்ளிடவும்.':'Enter valid values in the Irrigation and Weather pages.');return;}
+  let added=0;
+  const lowMoisture=moisture<30,highTemperature=temp>=35;
+  if(lowMoisture&&!activeSmartAlertState.lowMoisture){addSmartNotification('low-moisture-'+Date.now(),'💧','Low soil moisture','Irrigation page moisture is '+moisture+'%. Check the soil and crop watering needs.','மண் ஈரப்பதம் குறைவு','Irrigation பக்கத்தில் மண் ஈரப்பதம் '+moisture+'%. மண்ணையும் பயிரின் நீர்த் தேவையையும் சரிபார்க்கவும்.');added++;}
+  if(highTemperature&&!activeSmartAlertState.highTemperature){addSmartNotification('high-temperature-'+Date.now(),'🌡️','High temperature alert','Weather page temperature is '+temp+'°C. Monitor crops and local conditions.','அதிக வெப்பநிலை எச்சரிக்கை','Weather பக்க வெப்பநிலை '+temp+'°C. பயிர்களையும் உள்ளூர் நிலவரத்தையும் கவனிக்கவும்.');added++;}
+  activeSmartAlertState.lowMoisture=lowMoisture;activeSmartAlertState.highTemperature=highTemperature;
+  if(!silent){if(added)notificationFeedback(lang==='ta'?'புதிய ஸ்மார்ட் எச்சரிக்கை சேர்க்கப்பட்டது.':'New smart alert added.');else notificationFeedback(lang==='ta'?'புதிய எச்சரிக்கை இல்லை. தற்போதைய மதிப்புகள் பாதுகாப்பான வரம்பில் உள்ளன.':'No new alerts. Current values are within the demo thresholds.');}
+  renderNotifications();
+}
+function markAllNotificationsRead(){notificationItems.forEach(n=>n.read=true);saveNotifications();notificationFeedback(lang==='ta'?'அனைத்து அறிவிப்புகளும் படிக்கப்பட்டன.':'All notifications marked as read.');}
+function clearNotifications(){notificationItems=[];saveNotifications();notificationFeedback(lang==='ta'?'அறிவிப்புகள் அழிக்கப்பட்டன.':'Notifications cleared.');}
+let irrigationReminderTimer=null;
+function scheduleIrrigationReminder(minutes){if(irrigationReminderTimer)clearTimeout(irrigationReminderTimer);irrigationReminderTimer=setTimeout(()=>{addSmartNotification('irrigation-reminder-'+Date.now(),'💦','Irrigation reminder','Time to check your soil moisture and irrigation needs.','நீர்ப்பாசன நினைவூட்டல்','மண் ஈரப்பதத்தையும் நீர்ப்பாசனத் தேவையையும் சரிபார்க்க வேண்டிய நேரம்.');notificationFeedback(lang==='ta'?'நீர்ப்பாசன நினைவூட்டல் வந்துவிட்டது.':'Your irrigation reminder is ready.');},minutes*60*1000);notificationFeedback(lang==='ta'?minutes+' நிமிட நினைவூட்டல் அமைக்கப்பட்டது.': 'Reminder set for '+minutes+' minutes.');}
+document.addEventListener('DOMContentLoaded',function(){
+  const moistureField=document.getElementById('moisture'),tempField=document.getElementById('weatherTemperature');
+  [moistureField,tempField].forEach(field=>{if(field){field.addEventListener('input',()=>{syncNotificationReadings();checkSmartAlerts(true);});field.addEventListener('change',()=>checkSmartAlerts(true));}});
+  syncNotificationReadings();checkSmartAlerts(true);
+  setInterval(()=>checkSmartAlerts(true),15000);
+});
+document.addEventListener('click',function(event){const panel=document.getElementById('notificationPanel'),bell=document.getElementById('notificationBell');if(panel&&panel.classList.contains('open')&&!panel.contains(event.target)&&!bell.contains(event.target))toggleNotifications(false);});
+document.addEventListener('keydown',function(event){if(event.key==='Escape')toggleNotifications(false);});
+loadNotifications();
+
+</script>
+<script>(function(){var L="data:image/png;base64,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";document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=L});})();</script>
+<script>(function(){var H="data:image/webp;base64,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";document.querySelectorAll("img[data-hd]").forEach(function(i){i.src=H})})();</script>
+</body>
+</html>
